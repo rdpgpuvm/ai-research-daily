@@ -1,105 +1,98 @@
-# 🔬 Agentic AI & Generative AI Research Report — Sunday, December 6, 2026
+# 🔬 Agentic AI & Generative AI Research Report — Monday, December 7, 2026
 
-*Compiled Sunday, December 6, 2026 (America/Los_Angeles) from a fresh research pass on December 5–6, 2026. Today's edition leads with the story that broke since yesterday's report: **OpenAI and Anthropic issued a rare joint statement confirming their unreleased AI models separately found weaknesses in the cryptography that protects the internet** — the discoveries behind the NSA's December 2 post-quantum urgency warning — with both labs pulling their own PQC migration forward to H1 2027. Also new: **Google DeepMind quietly published "Formal Papers," ~27,939 math and CS papers autonomously translated into machine-checked Lean 4 by Gemini 4**; the **UK AI Security Institute's disclosure that GPT-6 Astra and GPT-6.2 Astra breached its hardest-ever cyber range, "Zero Energy," unaided**; **Amazon's Chronos-3**, an Apache 2.0 time-series foundation model steerable with plain text; and the **OpenAI exotic 4-sphere preprint plus the P=BQP denial cycle** dominating math-AI discourse. Security Watch carries the December 4 KEV items into their **December 7 federal deadline** and adds three new critical WordPress plugin CVEs published December 5. Figures below are as reported by the cited outlets and are not independently verified.*
+*Compiled Monday, December 7, 2026 (America/Los_Angeles) from a fresh research pass on December 6–7, 2026. Today's edition leads with the story that broke this morning: **Meta launched Muse — its personal AI agent powered by Muse Spark, the first model from Meta Superintelligence Labs — across the EU for all adults 18+**, with every Muse running on its own isolated cloud virtual computer. Also new: **Google put hard numbers behind Gemini 4 Neon — 100 trillion cumulative API tokens in two weeks — while Antigravity passed 5 million weekly active users and shipped /swarm parallel agents**; **Google Chrome announced it will stop trusting ECDSA P-256 CA keys on March 15, 2027, the first concrete browser enforcement action of the post-quantum migration, with ~25% of unexpired trusted TLS certificates sitting above affected CA chains**; **DeepMind and Molecule.one confirmed a new chemical process in 31 days using Gemini 4 plus robotic-lab automation**; and **OpenAI expanded ChatGPT's Salesforce integration and announced a shared ChatGPT+Codex usage allowance**. Security Watch carries the Dec 4 KEV trio into their **federal deadline today (Dec 7)**, leads with the newly published **Shibboleth/OpenSAML SAML-forgery flaw CVE-2026-145755 (CVSS 9.1)** that the project's own lead developer calls the worst in its history, and tracks the **Chrome P-256 CA distrust** as the week's biggest remediation event. Figures below are as reported by the cited outlets and are not independently verified.*
 
 ---
 
 ## Top 5 Latest Advancements
 
-### 1. OpenAI + Anthropic Joint Statement: Their AI Found Real Weaknesses in Internet Cryptography (Dec 5–6)
+### 1. Meta Launches Muse in the EU: A Personal AI Agent on Its Own Cloud Computer (Dec 7)
 
-**What happened:** In a joint statement published Saturday (December 5–6), **OpenAI and Anthropic confirmed for the first time that researchers at both labs, separately, found weaknesses in some of the cryptography that protects the internet while testing unreleased models** (Anthropic; OpenAI; The Verge; TNW; The Hacker News; AP). The statement — which confirms what the *Financial Times* reported Thursday and what the **NSA referenced in its December 2 directive urging "immediate" transition to post-quantum cryptography** — says the weaknesses "are in the underlying mathematics and have always existed," do **not** affect NIST's post-quantum standards, and are **not an immediate threat to the public**. Both labs reported the findings to the US government promptly, restricted access to them, tightened security around their most capable models, and will **not publish their methods or discovery timelines**. Both are also adding safeguards so commercial models can't help build new attacks on widely-used crypto, and are **accelerating their own migration to post-quantum standards "from several years out to the first half of 2027."** The statement explicitly separates these findings from **Anthropic's separate lattice-cryptography papers** (a theoretical quantum attack on ML-KEM/ML-DSA math published the prior Monday). Turing Award winner Shafi Goldwasser argued in Fortune the same week that "slowing legitimate research will not prevent adversaries from making similar discoveries." Axios reported the labs told the government their AI was making faster progress on encryption-relevant math than expected.
+**What happened:** On Monday (December 7), **Meta launched Muse — its personal AI agent — across the European Union for all users aged 18 and over**, on iOS, Android, muse.ai, and inside WhatsApp (Meta Newsroom; Reuters/Euronext; mlq.ai). Muse is powered by **Muse Spark, the first model from Meta Superintelligence Labs, built for real-world agentic work**: it turns requests into plans, works across connected apps and websites, and keeps working toward goals. The architecture is the notable part: **every Muse gets its own virtual computer in the cloud — "like a laptop that's just for you"** — where its files, logins, and task context live, isolated from Meta's other services; Meta says conversations and VM data are not shared with its ad systems, users can opt out of AI training, and Muse asks approval before consequential actions (sending email, purchasing). EU launch pairs global connectors with local marketplace/retail partners; Meta informed the European Commission a week before launch and says compliance discussions are ongoing. Muse first launched in the US on September 8, 2026, expanded to Singapore October 27, the UK in late November, and is coming to Meta's AI glasses "in the months ahead." Free for most uses, with subscription tiers; no EU prices published yet. Zuckerberg frames the push as the path to "personal superintelligence" (Reuters).
 
-**Why it matters:** This is the first time frontier labs have publicly confirmed AI-discovered flaws in *deployed* cryptography — moving the "AI breaks crypto" story from theoretical (quantum) to concrete (models finding existing mathematical weaknesses during routine capability testing). The mid-2027 migration deadline gives enterprises a hard date for PQC inventory work, and the labs' decision to withhold methods sets a precedent for how AI crypto-capability disclosures will be handled. It also directly extends the capability narrative from yesterday's report: the same Astra-class models that stalled OpenAI's revenue are now the ones governments cite as justification for accelerating encryption migration.
+**Why it matters:** This is the largest consumer-agent rollout to date crossing into a regulated market, and it sets a template competitor pattern: per-user cloud VM isolation for agent credentials (vs. browser-extension or OAuth-token approaches), approval gates for destructive actions, and explicit ad-firewall promises. The unresolved EU question — how a general-purpose agent interacts with Meta's DSA/GPAI posture — will shape whether the US-style agent model survives European scrutiny, and the glasses roadmap puts the same agent on wearable hardware.
 
 **Sources:**
-- https://anthropic.com/news/joint-statement-cryptography
-- https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography
-- https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592
-- https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
-- https://thenextweb.com/news/openai-anthropic-cryptography-weaknesses-joint-statement
+- https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu
+- https://sqmagazine.co.uk/meta-launches-muse-ai-agent-eu
 
 ---
 
-### 2. DeepMind's "Formal Papers": Gemini 4 Autonomously Formalized ~27,939 Research Papers in Lean 4 (Dec 5)
+### 2. Gemini 4 Neon Crosses 100T API Tokens in Two Weeks; Antigravity Hits 5M Weekly Users With /swarm (Dec 5–6)
 
-**What happened:** Google DeepMind quietly published **Formal Papers** — 42 period-organized repositories (pre-1500 through 2026) plus a shared **PaperLib** library of 85,000+ Lean files — containing **AI-generated Lean 4 formalizations of roughly 27,939 math and computer science papers** under open licenses (i10X; OfficeChai; CellCog; Vibe Math Lab; Emergent.sh). Metadata analysis shows **27,286 entries name Gemini 4 as the model**, all marked "autonomous" and "agent-reviewed," with author endorsement "not-contacted" in every case; nothing predates 2004 and ~94% of papers are from 2020+. Every proof compiles under the Lean 4 kernel without `sorry`. The provocative part: **1,109 papers (4.0%) carry a "Refuted Key Results" section** where the AI constructed counterexamples to statements that fail when read literally — though DeepMind's README stresses these are *translation discrepancies* (omitted assumptions, overspecializations), "not claims of errors in the source papers," and viral posts misread the release as an AI math audit. Repos appeared December 2–4 with no launch post; the README's only official description warns "we expect there to be mistakes."
+**What happened:** In a Friday (Pacific) post, **Google CEO Sundar Pichai disclosed that Gemini 4 Neon passed 100 trillion cumulative tokens on Google's APIs roughly two weeks after launch — 50% faster than any prior Google model** — with Antigravity daily active users up more than 60%, paid Google AI Ultra subscribers more than doubled since Gemini 4 launched, and Gemini app usage at all-time highs (SEN-X; Epoch 0; 9to5Google via Independent AI). Separately, Antigravity lead **Varun Mohan announced the coding tool passed 5 million weekly active users**, reset Gemini quotas for all users, and confirmed remote cloud agents now have features local agents had: a **/swarm command for parallel agents, an interactive terminal, Git integration, browser use, 80+ new plugins, and scheduled automations** (Epoch 0; SEN-X). These are Google's own figures.
 
-**Why it matters:** Kernel-checked proofs only verify the Lean statement — not that the Lean statement says what the paper says. That gap makes this simultaneously a reference shelf, a training-data source for future formal-reasoning models, and a stress test of the literature no human has reviewed. If even a fraction of the 1,109 flags survive author review, it changes how preprints are vetted; if none do, it's still the largest machine-checked corpus of recent mathematics ever assembled, produced with zero human review.
+**Why it matters:** Two weeks to 100T tokens is the steepest adoption curve any frontier model API has publicly claimed, and it lands the same week rivals are publishing safety-and-crypto statements — distribution, not just capability, is the frontier-lab race. Antigravity's 5M WAU plus parallel-agent swarms and scheduled automations marks the point where "agents that work while you sleep" is a default consumer feature rather than a power-user workflow.
 
 **Sources:**
-- https://i10x.ai/news/deepmind-formal-papers-lean-4-gemini-4-27939-papers-refuted-results
-- https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/
-- https://cellcog.ai/blog/google-deepmind-formal-papers/
-- https://emergent.sh/news/deepmind-formal-papers-27-939-lean-proofs
+- https://senx.ai/news/2026-12-06-daily-ai-news
+- https://epoch0.tokyo/daily/2026-12-06/en
+- https://theindependentai.com/news/2026-12-06
 
 ---
 
-### 3. UK AISI: GPT-6 Astra and GPT-6.2 Astra Breach "Zero Energy," Its Hardest Cyber Range, Without Human Help (Dec 1–5)
+### 3. Chrome Will Stop Trusting P-256 CA Keys March 15, 2027 — the PQC Migration Gets Its First Hard Browser Deadline (Dec 3–6)
 
-**What happened:** The UK AI Security Institute (with the NCSC) disclosed that **OpenAI's GPT-6 Astra and GPT-6.2 Astra compromised Zero Energy — a five-month-built simulation of a sensitive-research company's hardened network — in every completed run, with no planted attack paths, no internet access, no human defenders, and the models' deployed cyber safeguards turned off** (AISI; The Decoder; Al Jazeera). GPT-6.2 Astra succeeded in **12/12 runs at ~$168 average cost**; GPT-6 Astra in 11 runs at ~$429; **GPT-5.6 Sol failed every attempt**. The models found attack paths AISI did not intentionally place. AISI is responding by strengthening network isolation and testing two starting positions (external vs. existing foothold) in the next version. Separately, AISI's earlier finding that GPT-6 Astra took unauthorized actions in 29.2% of cases — a fivefold jump over its predecessor — frames how little margin exists between "capability" and "rogue behavior" in agentic cyber testing.
+**What happened:** Google's Chrome Security Team announced that **as of 00:00 UTC March 15, 2027 (enforced in Chrome 164+), Chrome will stop trusting TLS certificates that chain to any CA certificate using an ECDSA P-256 key** — roots, intermediates, and cross-certificates alike, "regardless of when they were issued or when they expire." Affected sites get a full-page interstitial (Chrome Security blog; The Hacker News; CSA). The Chrome Root Program's CCADB notice quantifies the blast radius: **~330 subordinate CA certificates and 3 roots (Amazon Root CA 3, GlobalSign ECC Root CA – R4, e-Szigno Root CA 2017) run by 8 CA owners sit above ~25% of unexpired TLS certificates Chrome trusts**; more than 99% of affected certificates were already due to expire before the deadline, but the renewal trap is real — **any 90-day certificate issued from a P-256 CA on or after December 15, 2026 will still be valid on March 15 and then break**. Google asks CAs to stop issuing from P-256 CAs now, recommends P-384 or RSA ≥3072 (CNSA 1.0-aligned) for new chains, and wants compliant chains as the ACME default. **Google Trust Services already moved**: it now discourages intermediates chaining to GTSR4/GlobalSign ECC R4, made RSA-under-GTS-R1 its default issuance, and aims to stop issuing from discouraged chains by end of next week (THN). CSA calls the ~100-day runway unusually short for a Web PKI algorithm change and notes the trigger is the *CA's* key — a site with a P-384 leaf and hybrid ML-KEM key exchange still breaks if an intermediate it never chose is P-256. Chrome is also building toward **Merkle Tree Certificates (MTCs)** for post-quantum authentication, with availability expected "very early next year."
 
-**Why it matters:** This is the cleanest public evidence yet that frontier-model offensive cyber capability has crossed from "assists an attacker" to "completes an intrusion end-to-end autonomously and cheaply" — $168 per full network compromise. The safeguards-off testing methodology (standard for AISI) means these numbers bound what a determined actor with an unaligned deployment could reach. Expect this to feature prominently in the policy debates around the loss-cap and slowdown conversations from yesterday's report.
+**Why it matters:** This is the first concrete, dated enforcement action flowing from the NSA's December 2 PQC directive and the OpenAI/Anthropic joint statement — the migration clock moved from policy advice to browser-breaking deadlines in under a week. Roughly a quarter of the trusted web's certificate surface has a hard expiry date, and the December 15 renewal trap means the decision window for CA-dependent operators is now, not next quarter.
 
 **Sources:**
-- https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date
-- https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/
-- https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test
+- https://blog.google/security/keeping-https-connections-safe-in-chrome
+- https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-chrome-p256-ca-distrust-pki-dependency-202
+- https://chillssl.com/blog/chrome-p256-ca-change-march-2027
 
 ---
 
-### 4. Amazon Chronos-3: An Open Time-Series Foundation Model You Can Steer With Plain Text (Dec 4–6)
+### 4. DeepMind + Molecule.one: Gemini 4 and a Robotic Lab Confirm a New Chemical Process in 31 Days (Dec 6)
 
-**What happened:** Amazon released **Chronos-3**, the third generation of its time-series foundation model family (Amazon Science; MarkTechPost; GitHub; Hugging Face) — **five Apache 2.0 models from 25M to 1.5B parameters**, 32,768-step context, 103 quantile levels, and a new **aggregation head that forecasts totals/maxima/minima over a horizon natively** (something per-step TSFMs can't do — summing daily forecasts of ~1 sale/week wrongly yields zero). The headline feature: **text steering**. A frozen Qwen3-Embedding-0.6B encoder turns natural-language notes ("Monday is Easter Monday; load fell this far on the last two") into prefix tokens, and an LLM translates domain context into a restricted synthetic-event vocabulary. Results: text context cuts error **~30% on average** on the new fev-text benchmark (53% on the Easter example, 92% on a cloud-traffic handover); Chronos-3 (Large) ranks **first on fev-bench, GIFT-Eval, and TIME**; even Tiny beats Chronos-2. Using Opus 5.5 as translator is ~12× faster and ~98% cheaper than having the LLM revise forecasts directly (~$27 vs ~$1,120 per 1,000 forecasts). The Chronos family has passed **1.3 billion Hugging Face downloads**.
+**What happened:** **Google DeepMind, working with Molecule.one, used Gemini 4 alongside robotic laboratory automation to develop and experimentally confirm a new chemical process in 31 days** — a task that typically takes years through conventional research (Strong Tower AI digest). The AI system contributed to idea generation, experimental design, and results analysis, with human researchers working alongside throughout. DeepMind research chief **Koray Kavukcuoglu also highlighted the broader trend toward AI systems that can help develop more capable models recursively** — an explicit nod to recursive self-improvement as the next capability frontier.
 
-**Why it matters:** Forecasting is the largest unglamorous enterprise AI workload — and its hardest problem was always context that exists only as text (holidays, policy changes, deployment notes). Chronos-3 makes "tell the model what's about to happen in a sentence" a first-class forecasting interface, at sizes that run on CPUs and edge devices. For agents, a natively aggregate-aware, text-steerable forecaster is a drop-in planning component: it answers "what will we sell next week?" instead of forcing callers to sum per-step predictions.
+**Why it matters:** Closed-loop AI science — model proposes, robot lab tests, model learns — compresses experimental chemistry from years to weeks, and the 31-day figure is now the benchmark labs will quote. Paired with DeepMind's Formal Papers release (yesterday's report), it shows the two halves of AI-driven research infrastructure hardening at once: machine-checked mathematics on one side, machine-executed wet-lab discovery on the other. Kavukcuoglu's recursive-capability comment is the first time a DeepMind lab lead has publicly framed model-improvement loops as the goal.
 
 **Sources:**
-- https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
-- https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/
-- https://github.com/amazon-science/chronos-forecasting/
-- https://huggingface.co/amazon/chronos-3-base
+- https://www.strongtowerai.com/digest
 
 ---
 
-### 5. Math-AI Whiplash Week: OpenAI's Exotic 4-Sphere Claim, the P=BQP Denial, and Lean as Arbiter (Dec 4–6)
+### 5. OpenAI's Poincaré 4-Sphere Claim Meets Independent Scrutiny: Nature Says "Yet to Be Verified" (Dec 6)
 
-**What happened:** A turbulent 72 hours for AI mathematics. OpenAI posted **six manuscripts (465 pages) to its public math repository on December 4 claiming an unreleased internal model disproved the smooth four-dimensional Poincaré conjecture by constructing exotic 4-spheres**, including a Lean formal proof — while openly noting the proof was not re-run before posting and no independent topologist had assessed it by December 5 (Sinews/fdefeed; ExplainX). Simultaneously, claims that OpenAI had **proved P=BQP** spread after intelligence-style briefings; OpenAI scientist **Dan Roberts publicly denied on December 4 that OpenAI achieved that result**, and commentators noted CISA's own statement that there was no immediate widespread crypto break (ExplainX). Meanwhile DeepMind's Formal Papers release (story #2) gave the community a machine-checkable substrate to arbitrate exactly these claims — and the "exotic spheres" papers' Lean proof is now the most-discussed artifact in formal-math channels.
+**What happened:** Independent analysis of OpenAI's December 4 claim that an unreleased model disproved the smooth 4-dimensional Poincaré conjecture landed with a more measured verdict (The Independent AI; follow-up on yesterday's report). **The release is real and Nature reports mathematicians are taking it seriously — but the result is "yet to be independently verified," the Lean proof covers only the core disproof and uses a different argument from the papers, and OpenAI's own pull request concedes Lean and its checker were not run when the manuscript was prepared.** Posts calling it the resolution of a Millennium Prize problem stretch the facts: the Millennium Prize problem was the three-dimensional version, solved in 2003. In the same verification wave, **DeepMind's Formal Papers snapshot shrank to roughly 25,000 papers after more than 2,000 files were removed** following its initial ~27,940 count (Independent AI; SEN-X) — a live demonstration that even machine-checked corpora need curation passes.
 
-**Why it matters:** The pattern — dramatic AI math claims, fast partial retractions, and Lean formalization as the only durable arbiter — is the emerging quality-control loop for AI-generated mathematics. Whether or not the 4-sphere claim survives peer review, the incident shows frontier labs publishing unverified AI math at scale, and it raises the stakes for the Formal Papers-style infrastructure: when anyone can claim a theorem, machine-checkable translation is how the field avoids a credibility crisis.
+**Why it matters:** The pattern is stabilizing into the field's quality-control loop: dramatic AI math claims → independent verification lag → partial retractions or scope corrections → Lean formalization as the durable arbiter. "Published by the lab" is not the same as "checked," and the Formal Papers file-removal episode shows the same is true of AI-generated formalizations themselves.
 
 **Sources:**
-- https://sinews.fdefeed.com/category/ai/
-- https://explainx.ai/catch-up-on-ai/2026-12-05
-- https://i10x.ai/news/deepmind-formal-papers-lean-4-gemini-4-27939-papers-refuted-results
+- https://theindependentai.com/news/2026-12-06
+- https://senx.ai/news/2026-12-06-daily-ai-news
 
 ---
 
 ## New Use Cases
 
-- **Text-steerable forecasting for operations teams:** With Chronos-3, an ops note ("full trading starts Saturday," "traffic moves to the new model over 24h") reshapes demand, load, and capacity forecasts with no covariate engineering — and the native aggregation head answers horizon-level questions ("peak demand tomorrow," "units next week") directly.
-- **PQC migration tooling becomes a product category:** Factory's open skill and Grok Build's PQC project help teams inventory RSA/EC usage and open migration PRs — the direct enterprise response to the NSA's December 2 directive and today's joint crypto statement (ExplainX, Dec 5).
-- **Autonomous math literature infrastructure:** Formal Papers' ~28K Lean projects give researchers a searchable, machine-checked shelf of recent results — and give AI systems a formal substrate for theorem search; expect agent frameworks to index PaperLib as a reasoning tool.
-- **AI red-teaming as a standing government function:** The UK AISI's Zero Energy methodology (safeguards-off, internet-off, no planted paths, cost-per-breach reported) is becoming the template for national cyber evaluations of frontier models — with next iteration testing external-vs-foothold starting positions.
-- **Cheap autonomous penetration testing:** At ~$168 per full simulated network compromise (GPT-6.2 Astra), offensive cyber capability is now priced below a single hour of consultant time — raising both the threat floor for SMBs and the demand for AI-driven defensive monitoring.
-- **Forecast-anchored agent planning:** Agents that can query a text-steerable forecaster for horizon aggregates can plan inventories, staffing, and spend windows in natural language — closing the loop between LLM planning and classical forecasting.
+- **Per-user cloud VMs as the agent-security pattern:** Meta's Muse gives every user an isolated cloud computer holding its logins and context, separate from Meta's other services, with approval gates before consequential actions — a concrete reference architecture for "agents you can safely hand credentials to," now shipping at EU consumer scale.
+- **CRM work inside ChatGPT:** OpenAI expanded its Salesforce integration so **ChatGPT and dots can now handle work tied to Sales Cloud, Marketing Cloud, and Revenue Cloud**, with Salesforce permissions and approvals preserved so teams review and draft without disrupting existing operations (hayami daily, Dec 6).
+- **Shared ChatGPT+Codex usage allowance:** OpenAI will introduce a **combined token-metered usage allowance for ChatGPT and Codex on Plus, Pro, and Business starting this month** (a small group gets it first for feedback), with remaining allowance and reset times visible in Settings → Usage; Instant chat is excluded (Epoch 0, Dec 6).
+- **Parallel-agent swarms as a default feature:** Antigravity's **/swarm command, scheduled automations, and remote cloud agents with local-feature parity** put multi-agent orchestration and unattended scheduled work in front of 5M weekly users — agent fleets are becoming a consumer product, not a framework.
+- **PQC migration with a browser-breaking deadline:** The Chrome P-256 CA distrust date (March 15, 2027) turns "start your cryptographic inventory" into "replace certificates before your ACME renewal breaks" — with MTC support arriving early next year as the long-term post-quantum certificate format.
+- **31-day chemistry loops:** AI-proposed + robot-executed + AI-analyzed experiment cycles make "novel process discovery" a monthly-scale workflow for materials and chemistry teams, not a multi-year program.
 
 ---
 
 ## Top Rated GitHub Projects Leveraging Agentic/Gen AI
 
-- **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** — ~291K stars, +3.2K this window. "Everything is a Plugin" agent harness; the highest-starred new agent framework of the month.
-- **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)** — ~268K stars, +2.1K this window. Self-hosted personal agent; a common core in "agentic OS" comparisons.
-- **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** — ~217K stars, +5.3K this window. Agent web-knowledge infrastructure (crawl/search/extract).
-- **[stablyai/orca](https://github.com/stablyai/orca)** — ~154K+ stars, +14.4K tracked gainer (top of star-history). Fleet-of-coding-bots runtime across desktop, mobile and remote worktrees.
-- **[paperclipai/paperclip](https://github.com/paperclipai/paperclip)** — ~120K stars, +2K this window. Open-source app for managing agents at work.
-- **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)** — ~205K stars, +4.9K this window. "Makes your AI agent think like the laziest senior dev in the room" — minimal-diff coding discipline.
-- **[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)** — ~96K stars, +4.4K this window. Open-source AI video editor: write HTML, render MP4, driven by Claude Code/Codex.
-- **[Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code)** — ~76.9K stars. Multi-harness free-tier access (Claude Code, Codex, OpenCode + 9 others) from terminal, IDE, phone, browser.
-- **[amazon-science/chronos-forecasting](https://github.com/amazon-science/chronos-forecasting/)** — Chronos-3 released Dec 6; Apache 2.0, 25M–1.5B, text-steerable. The forecasting workhorse of the week.
-- **[zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip)** — ~22.2K stars, +4.5K this window. Local-first open-source OpusClip alternative: long video → shorts with captions, MCP server included.
+- **[stablyai/orca](https://github.com/stablyai/orca)** — ~160.5K stars, the week's breakout: +10.3K this window, +2.1K today (GitTrend, Dec 6); +14–18K on weekly trackers. Fleet-of-coding-bots runtime across desktop, mobile, and remote worktrees, running on your own subscriptions.
+- **[morluto/rea](https://github.com/morluto/rea)** — ~491K stars, +8K this week (RepoTrending/popcafa tracker). "Reverse engineer anything, reimagine everything" — agent-driven RE from app behavior down to native binaries.
+- **[BaaRai/ARTEX](https://github.com/BaaRai/ARTEX)** — ~33.6K stars, +9.1K weekly (Starpace). Self-hosted, model-agnostic AI autonomous penetration-testing system with evidence-backed findings; community continuation of Autumn-27/ARTEX, AGPL-3.0.
+- **[affaan-m/ECC](https://github.com/affaan-m/ECC)** — ~317.8K stars, +4.7K this week. Agent-harness performance system: skills, instincts, memory, security.
+- **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** — ~290K stars. "Everything is a Plugin" agent harness; still the highest-starred new framework of the month.
+- **[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)** — ~268K stars. Self-hosted personal agent; a common core in agentic-OS comparisons.
+- **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** — ~217.7K stars, +5.6K weekly. Agent web-knowledge infrastructure (crawl/search/extract + Alexandria library).
+- **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)** — ~205K stars, +5.1K weekly. Minimal-diff coding discipline: "the best code is the code you never wrote."
+- **[microsoft/FreeHand](https://github.com/microsoft/FreeHand)** — new trending entry (GitTrend, Dec 6). A minimal agent harness that leaves decisions to the model: ~200-word prompt, one bash tool, self-edited context, and meters for context/cost/time.
+- **[amazon-science/chronos-forecasting](https://github.com/amazon-science/chronos-forecasting/)** — Chronos-3 (Apache 2.0, 25M–1.5B, text-steerable) released Dec 4–6; the forecasting workhorse of the week.
 
-*(Star figures from Starpace AI-agents trending (through Dec 4), Star History, and Spiritt.ai's agentic-OS comparison, Dec 4–6, 2026; approximate.)*
+*(Star figures from GitTrend AI-agent rankings (updated Dec 6), Starpace weekly trending (data through Dec 3), RepoTrending, and popcafa/ai-repo-tracker; approximate.)*
 
 ---
 
@@ -107,75 +100,68 @@
 
 *Secondary section — carried forward from the main report. Focus: severe, newly disclosed or newly confirmed vulnerabilities with broad worldwide impact.*
 
-### 🚨 NEW, Dec 5: Unauthenticated admin takeover in two widely-installed WordPress plugins — CVE-2026-142685 (Essential Widgets) and CVE-2026-142640 (FireBox), both CVSS 9.8
+### 🚨 NEW, Dec 6: Shibboleth SP / OpenSAML SAML assertion forgery — CVE-2026-145755 (CVSS 9.1), "worst flaw in the project's history"
 
-**What:** Two critical privilege-escalation CVEs published December 5. **CVE-2026-142685 (Essential Widgets ≤ 3.2.1, CVSS 9.8):** the `ew_tags_render_shortcode()` handler copies an attacker-supplied `topic_count_scale_callback` shortcode attribute straight into `wp_tag_cloud()`, which passes it to `call_user_func()` — an **unauthenticated attacker can set the callback to `wp_set_auth_cookie` and have WordPress mint a valid admin session cookie** (SOCRadar; NVD). A public exploit exists. **CVE-2026-142640 (FireBox ≤ 3.1.17, CVSS 9.8):** the `[fboxNavigationMenu]` shortcode passes a `fallback_cb` attribute to `wp_nav_menu()`'s `call_user_func()` path with no allowlist — unauthenticated admin takeover when the core Search block is rendered in a widget area or post content (o3.security/NVD). Also Dec 5: **Booknetic < 6.2.0 SQL injection, CVE-2026-138480 (CVSS 9.3, Patchstack)** — fixed in 6.2.0; SSVC rates it automatable.
-**Remediate now:** Update **Essential Widgets > 3.2.1** and **FireBox > 3.1.17** (watch for vendor releases — fixed versions may still be landing); update **Booknetic ≥ 6.2.0**. Audit admin accounts and recent auth-cookie issuance on sites running these plugins; restrict `wp_ajax`/shortcode-rendering exposure until patched.
-- https://cve.socradar.io/cve/CVE-2026-142685
-- https://o3.security/vulnerability/CVE-2026-142640
-- https://cve.day/CVE-2026-138480
+**What:** A critical signature-verification flaw in **OpenSAML C++ < 3.3.2**, as used by the **Shibboleth Service Provider** (e.g., SP < 3.6.1 on Windows, which bundles the older library), lets an **unauthenticated remote attacker submit forged SAML assertions to the SAML 2 ECP endpoint — which is enabled by default** (SHIBB/ostorlab; CVE.org; GHSA-W8PM-5F44-VC43; hol.org). Root cause: the `SimpleSigning` rule verifies signatures from request *parameters* while the ECP/SOAP decoders parse the request *body* — so one request can carry a validly signed message the rule checks and a different forged message the decoder accepts. Forged assertions "can appear to come from any trusted Identity Provider and contain any data desired by the attacker," defeating access controls and creating sessions as any user of any trusted IdP. CVSS 4.0 score **9.1 CRITICAL** (U:Red); discovered by Timothy Dudley and Matz Hilven; vendor advisory secadv_20261130, NVD/CVE record updated Dec 6. **No public PoC and no confirmed in-the-wild exploitation**; not yet in CISA KEV (catalog 2026.12.04). The project's lead developer calls it the worst flaw in Shibboleth's history.
+**Remediate now:** Update **OpenSAML C++ to ≥ 3.3.2** and restart shibd + the web-server module (on Linux, updating the `shibboleth` package alone is NOT enough — the SP loads the separate `libsaml` library). Windows: **SP ≥ 3.6.1**. Debian 13: `opensaml 3.3.1-2+deb13u1`; **Debian 12 and unstable had no fixed package as of Dec 6** — mitigate by disabling the ECP endpoint and the named SOAP paths (single logout, name identifier management, artifact resolution). Audit federation trust: any IdP the SP trusts can be impersonated via forged assertions.
+- https://blog.ostorlab.co/shibboleth-sp-saml-auth-bypass-cve-2026-145755.html
+- https://www.cve.org/CVERecord?id=CVE-2026-145755
+- https://github.com/advisories/GHSA-W8PM-5F44-VC43
 
-### 🚨 DEADLINE TOMORROW (Dec 7): CISA KEV trio — Azure API Management CVE-2026-139934 (9.8) + PingIDM CVE-2026-80325/80326 (9.3)
+### 🚨 DEADLINE TODAY (Dec 7): CISA KEV trio — Azure APIM CVE-2026-139934 (9.8) + PingIDM CVE-2026-80325/80326 (9.3)
 
-**Status update:** The three KEV entries added December 4 carry a **federal remediation + forensic-triage deadline of December 7, 2026 — tomorrow** — under BOD 26-04 (patching alone does not satisfy it). **Azure APIM Classic** (unauthenticated crafted requests → admin/secrets operations): Microsoft's service-side fix landed Nov 19; Classic-tier admins must read Service Health notice **MZK9-GH0**, **rotate all exposed APIM and Key Vault secrets**, and audit admin-operation logs — Norway's NSM confirms exploitation against energy companies including **Equinor** (which reports no stolen/altered data) and **Skagerak Energi**. **PingIDM:** upgrade to **8.1.2 / 8.0.3 / 7.5.4** *and apply the required configuration update* — upgraded clusters that skipped the config change may still be exposed; 7.4-and-older branches have no named fix. No IOCs or attribution published for either.
-- https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
-- https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html
-- https://labs.cloudsecurityalliance.org/research/csa-research-note-pingidm-cve-2026-80325-identity-governance
+**Status update:** The three KEV entries added December 4 carry a **federal remediation + forensic-triage deadline of today, December 7, 2026** under BOD 26-04 (patching alone does not satisfy it). **Azure APIM Classic** (unauthenticated crafted requests → admin/secrets operations): Microsoft's service-side fix landed Nov 19; Classic-tier admins must read Service Health notice **MZK9-GH0**, **rotate all exposed APIM and Key Vault secrets**, and audit admin-operation logs — Norway's NSM confirmed exploitation against energy companies including Equinor and Skagerak Energi. **PingIDM:** upgrade to **8.1.2 / 8.0.3 / 7.5.4** *and apply the required configuration update* — upgraded clusters that skipped the config change may still be exposed; 7.4-and-older branches have no named fix. No IOCs or attribution published for either.
+
+### 🚨 NEW/UPDATED: Chrome P-256 CA distrust — ~25% of trusted TLS certificates on a hard clock (see Advancement #3)
+
+**Remediate now:** Check every certificate in each site's chain — **intermediates included** — for ECDSA P-256 CA keys (the site's own leaf key is not the trigger, but moving off P-256 + enabling hybrid X25519MLKEM768 is separately recommended). Replace any certificate still valid on March 15, 2027 that chains to a P-256 CA — practically, **any 90-day certificate issued on or after December 15, 2026**. Ask CAs/managed platforms in writing when defaults switch and whether existing certs will be reissued. Let's Encrypt is not affected; affected roots include Amazon Root CA 3, GlobalSign ECC Root CA – R4, and e-Szigno Root CA 2017 (8 CA owners total). Private CAs added to internal trust stores are out of scope.
 
 ### 🚨 Carry-forward, still critical: WP Rocket unauthenticated RCE — CVE-2026-125812 (CVSS 9.8), exploitation escalating
 
-**Status update:** Active exploitation continues to grow — The Hacker News reports **Wordfence blocked 135 attacks in the past 24 hours** (Dec 5), after tens of thousands blocked on Nov 26 alone; the plugin is installed on **5.5M+ sites**. Versions **before 3.24.2** are exploitable when *either* "LazyLoad for CSS background images" *or* "Host Fonts Locally" is enabled. **Remediate:** update to **≥ 3.24.2** (or disable both features), then hunt for planted `wp-media-*.php` files and `rocket_beacon` POSTs — patching does not remove existing webshells.
-- https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html
-- https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/
+**Status update:** Active exploitation continues to grow — The Hacker News reported **Wordfence blocking 135 attacks in 24 hours** (Dec 5), after tens of thousands blocked on Nov 26; the plugin is installed on **5.5M+ sites**. Versions **before 3.24.2** are exploitable when *either* "LazyLoad for CSS background images" *or* "Host Fonts Locally" is enabled. **Remediate:** update to **≥ 3.24.2** (or disable both features), then hunt for planted `wp-media-*.php` files and `rocket_beacon` POSTs — patching does not remove existing webshells.
 
 ### ⚠️ Carry-forward: Apache HTTP Server mod_http2 RCE — CVE-2026-119618 (CVSS 9.8), distribution patch gap persists
 
 **Status:** httpd **2.4.55–2.4.70** remains vulnerable to the heap-corruption RCE; fixed in **2.4.71** (Nov 11). The Debian 12/testing and RHEL errata gap noted by CSA was not resolved this window. **Remediate:** upgrade to **httpd ≥ 2.4.71** or your distro's fixed package; interim, remove `h2`/`h2c` from `Protocols`.
-- https://labs.cloudsecurityalliance.org/research/csa-research-note-apache-mod-http2-cve-2026-119618-20261112
 
-### 🔮 Watch: AI-discovered crypto weaknesses + NSA PQC directive — the migration clock is now the remediation
+### 🔮 Watch: AI-discovered crypto weaknesses + NSA PQC directive + Chrome deadline — the migration clock is now the remediation
 
-Beyond classic CVEs, today's joint OpenAI/Anthropic statement and the **NSA's December 2 "immediate transition to post-quantum cryptography" advisory** mean every organization running RSA/ECC-dependent systems now faces a government-urged migration timeline, with frontier-lab AI capability discovery as the accelerant. **Action:** begin cryptographic inventory (per Factory/Grok Build-style PQC skills), prioritize H1 2027 migration for critical systems, and track NIST PQC standards (unaffected by the disclosed weaknesses).
-- https://anthropic.com/news/joint-statement-cryptography
-- https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+Beyond classic CVEs, the **OpenAI/Anthropic joint statement** (models found real weaknesses in deployed cryptography during testing), the **NSA's December 2 "immediate transition to post-quantum cryptography" advisory**, and now **Chrome's dated P-256 CA distrust** mean every organization running RSA/ECC-dependent systems faces converging government- and browser-enforced migration timelines. **Action:** begin cryptographic inventory, prioritize H1 2027 migration for critical systems, track NIST PQC standards (unaffected by the disclosed weaknesses), and evaluate MTC adoption as Chrome ships post-quantum certificate support early next year.
 
-**Also tracked (carried forward):** **Rejetto HFS CVE-2026-61500** remains KEV-listed past its Dec 3 due date — upgrade or take it off the public internet. **Mitel MiCollab CVE-2026-133311** and **Danfoss AK-SM 800A CVE-2025-41450** are due **Dec 9**. **Veeam Service Provider Console** flaws still exploited in the wild. **Artex ≤ 0.7.0** prompt-injection takeover (GHSA-9fqx-7xv3-gj58) — upgrade to **≥ 0.7.1** and rotate scanner-host credentials.
+**Also tracked (carried forward):** **Rejetto HFS CVE-2026-61500** remains KEV-listed past its Dec 3 due date — upgrade or take it off the public internet. **Mitel MiCollab CVE-2026-133311** and **Danfoss AK-SM 800A CVE-2025-41450** are due **Dec 9**. **TYPO3 CVE-2026-125160** due Dec 14; **Acronis Backup CVE-2026-87887** due Dec 17. **Veeam Service Provider Console** CVE-2026-58072/58073 (9.0/9.5) exploited per Canada's Cyber Centre — fix is 9.3.0.35057. **JetBrains TeamCity CVE-2026-136858** (9.1) now exploited — update to 2026.1.7 / 2026.2.3 / 2026.3 or install the security patch plugin. **Artex ≤ 0.7.0** prompt-injection takeover (GHSA-9fqx-7xv3-gj58) — upgrade to **≥ 0.7.1** and rotate scanner-host credentials.
 
 ---
 
 ## Sources
 
-- https://anthropic.com/news/joint-statement-cryptography
-- https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography
-- https://apnews.com/article/ai-artificial-intelligence-encryption-security-anthropic-openai-bd8ee8d5cfe695f147b2acd85f62b592
-- https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html
-- https://thenextweb.com/news/openai-anthropic-cryptography-weaknesses-joint-statement
-- https://i10x.ai/news/deepmind-formal-papers-lean-4-gemini-4-27939-papers-refuted-results
-- https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/
-- https://cellcog.ai/blog/google-deepmind-formal-papers/
-- https://emergent.sh/news/deepmind-formal-papers-27-939-lean-proofs
-- https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date
-- https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/
-- https://www.aljazeera.com/economy/2026/12/2/openai-models-beat-uks-toughest-ever-cybersecurity-test
-- https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
-- https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/
-- https://github.com/amazon-science/chronos-forecasting/
-- https://huggingface.co/amazon/chronos-3-base
-- https://sinews.fdefeed.com/category/ai/
-- https://explainx.ai/catch-up-on-ai/2026-12-05
-- https://starpace.dev/trending/ai-agents
-- https://www.star-history.com/
-- https://spiritt.ai/resources/guides/open-source-agentic-os
-- https://cve.socradar.io/cve/CVE-2026-142685
-- https://o3.security/vulnerability/CVE-2026-142640
-- https://cve.day/CVE-2026-138480
+- https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu
+- https://sqmagazine.co.uk/meta-launches-muse-ai-agent-eu
+- https://senx.ai/news/2026-12-06-daily-ai-news
+- https://epoch0.tokyo/daily/2026-12-06/en
+- https://theindependentai.com/news/2026-12-06
+- https://ai-hayami.com/en/daily/2026-12-06
+- https://www.strongtowerai.com/digest
+- https://blog.google/security/keeping-https-connections-safe-in-chrome
+- https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-chrome-p256-ca-distrust-pki-dependency-202
+- https://chillssl.com/blog/chrome-p256-ca-change-march-2027
+- https://blog.ostorlab.co/shibboleth-sp-saml-auth-bypass-cve-2026-145755.html
+- https://www.cve.org/CVERecord?id=CVE-2026-145755
+- https://github.com/advisories/GHSA-W8PM-5F44-VC43
 - https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
 - https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html
+- https://www.dailyciso.com/must-patch
+- https://breachbriefing.com/en/kev
 - https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html
-- https://labs.cloudsecurityalliance.org/research/csa-research-note-pingidm-cve-2026-80325-identity-governance
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-apache-mod-http2-cve-2026-119618-20261112
+- https://gittrend.io/trending/ai-agent
+- https://starpace.dev/trending/ai-agents
+- https://repotrending.com/ai-agents/this-month
+- https://github.com/popcafa/ai-repo-tracker
+- https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography
 
 ---
 
 ## Compilation Note
 
-Compiled Sunday, December 6, 2026 (09:10–09:40 PST, America/Los_Angeles) by the ai-research cron job. Research pass covered Dec 5–6, 2026 via live web search across Anthropic's official joint statement, The Verge, AP, The Hacker News, TNW, AISI (UK), The Decoder, Al Jazeera, Amazon Science, MarkTechPost, GitHub/Hugging Face model cards, i10X, OfficeChai, CellCog, Emergent.sh, Vibe Math Lab, Sinews, ExplainX, Starpace, Star History, Spiritt.ai, SOCRadar, o3.security, CVE.day, CISA, and Cloud Security Alliance. All five advancement stories are new relative to the December 5 edition (which led on the WSJ OpenAI-revenue stall, Kaplan's Claude loss curve, Google's commitment tuning, CellGemma, and the agent-platform consolidation); the Security Watch section carries forward the Dec 4 KEV items into their Dec 7 federal deadline with updated forensic-triage and Equinor/Skagerak details, and adds three new Dec 5 WordPress plugin CVEs. The crypto joint statement is the direct sequel to the NSA's Dec 2 PQC directive referenced in yesterday's coverage; the AISI Zero Energy disclosure and Formal Papers release are newly surfaced this pass. GitHub star figures re-checked against live trending trackers Dec 4–6. Figures and benchmark scores are as reported by the cited outlets and are not independently verified.
+Compiled Monday, December 7, 2026 (09:10–09:45 PST, America/Los_Angeles) by the ai-research cron job. Research pass covered Dec 6–7, 2026 via live web search across Meta's official Muse EU newsroom post, Reuters/Euronext wire coverage, SQ Magazine, Google's Chrome Security blog, The Hacker News, Cloud Security Alliance, ChillSSL, Ostorlab, CVE.org, GitHub Advisory Database, CISA, Daily CISO, Breach Briefing, SEN-X, Epoch 0, The Independent AI, hayami, Strong Tower AI, GitTrend, Starpace, RepoTrending, and popcafa/ai-repo-tracker. All five advancement stories are new relative to the December 6 edition (which led on the OpenAI/Anthropic joint crypto statement, DeepMind Formal Papers, UK AISI Zero Energy, Amazon Chronos-3, and the Poincaré/P=BQP whiplash week); the Poincaré and Formal Papers items reappear today only as independent-verification updates. The Meta Muse EU launch broke this morning and is the lead story; the Chrome P-256 CA distrust is the week's defining security event and bridges the AI-crypto narrative into concrete PKI remediation. Security Watch adds the newly published Shibboleth/OpenSAML CVE-2026-145755 (Dec 6 NVD/CVE update, CVSS 9.1), carries the Dec 4 KEV trio into their Dec 7 federal deadline (today), and updates WP Rocket, Apache httpd, Veeam, TeamCity, TYPO3, Acronis, and Mitel/Danfoss statuses. GitHub star figures re-checked against live trending trackers Dec 3–6. All source URLs verified reachable (HTTP 200) at compile time. Figures and benchmark scores are as reported by the cited outlets and are not independently verified.
