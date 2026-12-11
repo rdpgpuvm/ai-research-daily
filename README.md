@@ -1,102 +1,101 @@
-# 🔬 Agentic AI & Generative AI Research Report — Wednesday, December 9, 2026
+# 🔬 Agentic AI & Generative AI Research Report — Friday, December 11, 2026
 
-*Compiled Wednesday, December 9, 2026 (America/Los_Angeles) from a fresh research pass on December 8–9, 2026. Today's edition is led by Google's enterprise-agent land grab: **the Gemini agent rolls out globally to organizations of every size, with "minis" — AI co-workers that get their own corporate email addresses, Drive, and Calendar — and Google opens the agent to Anthropic's Claude today with OpenAI models following in preview December 14**. **MiniMax published a 53-page "Harness Engineering for Agent Efficiency" report showing one M4 model matches Claude Code's score within the margin of error while using 57.1% fewer tokens**, and **Red Hat AI 3.6 puts autonomous agents in OpenShell sandboxes with a generally-available MCP Gateway**. Security Watch is headlined by **NemesIIS (CVE-2026-142748), a pre-auth zero-click RCE in Microsoft IIS/ASP.NET patched December 8 with full exploits circulating within hours — SANS raised Infocon to YELLOW** — the **actively exploited Azure API Management flaw CVE-2026-139934 (CVSS 9.8, KEV; secrets must be rotated even though Microsoft's fix is platform-side)**, and **Microsoft's record December Patch Tuesday (1,541 flaws, four zero-days) leaving the Exchange OWA zero-day CVE-2026-145693 unpatched with its federal deadline tomorrow, December 10**. Figures below are as reported by the cited outlets and are not independently verified.*
+*Compiled Friday, December 11, 2026 (America/Los_Angeles) from a fresh research pass on December 10–11, 2026. Today's edition is led by **AWS making Amazon Ergo generally available on Bedrock — an open-weight agentic-coding model at 400+ output tokens/sec and $1/$3 per M tokens — alongside AWS Greenlight, a governance layer for AI-agent identity, spend controls, testing, and compliance**, and **Google shipping two frontier speech-to-text models (Gemini Transcribe 1 and Transcribe Live 1) while opening a pilot that lets AI Ultra subscribers run Gemini 4 inside seven third-party coding agents through January 9, 2027**. **Midjourney V9 arrives with live previews while you type, a 4K upscaler, and a thinking mode; Black Forest Labs ships FLUX 3.1 Video, generating video with audio from reference images, clips, and recordings; and Meta's Muse Ember 1.1 cuts small-model agent-subtask pricing 30% to $0.07/M input**. Security Watch is headlined by **a second emergency IIS zero-day, CVE-2026-105519 (CVSS 8.1), patched out-of-band December 10 after active exploitation and added to CISA KEV the same day with a December 13 federal deadline — two days after NemesIIS (CVE-2026-142748), which has escalated from exploitation attempts to mass compromise with 2,261 hosts counted by Huntress and a CISA stand-alone "patch now" alert**, plus **Fortinet's actively exploited FortiManager/FortiAnalyzer authentication bypass CVE-2026-147577 (CVSS 9.6, KEV, due Dec 13) and a new Palo Alto PAN-OS SAML signature flaw CVE-2026-0342 (KEV, due Dec 24)**. Figures below are as reported by the cited outlets and are not independently verified.*
 
 ---
 
 ## Top 5 Latest Advancements
 
-### 1. Google Rolls Out the Gemini Agent Globally and Debuts "Minis" — AI Co-Workers With Their Own Corporate Identities (Dec 9)
+### 1. AWS Makes Amazon Ergo GA on Bedrock and Launches Greenlight — Governance for AI-Agent Identity, Spend, and Compliance (Dec 10)
 
-**What happened:** On Wednesday, **Google began a global rollout of its Gemini agent** — first announced in October as a private enterprise preview — to organizations of every size, and introduced **task-specific AI agents called "minis"** (CNBC; Axios; The Decoder; Google Workspace blog). The agent is embedded directly into **Gmail's AI Inbox, Docs, Sheets, Slides, Chat, and Calendar**, and connects outward to **Microsoft 365, Salesforce, Slack, ServiceNow, and Jira**, with 20+ more partner integrations coming. Like OpenAI's Dots, it runs in the cloud and keeps working after users close their laptops. The headline novelty is identity: **team minis get their own verified corporate identity — their own email address, Drive, and Calendar — with zero default access to private email, chats, or files**, and can join group chats, track projects, and suggest edits; personal minis run under the user's own credentials in a private preview rolling out over 10 days. Administrators can opt in to **Anthropic's Claude Opus 5.5 and Sonnet 5.5** alongside Gemini (the agent is optimized for Gemini 4 Neon and auto-selects models per task), and **OpenAI models enter preview December 14** — a rival-lab model menu inside Google's own agent. Admins get a dedicated console at gemini.admin.google.com, with team-mini creation off by default for enterprise orgs. Google is leaning on its workplace-software business to catch **Microsoft's Copilot Cowork and Anthropic's Claude Cowork**, and a Google Cloud executive told CNBC the product will contribute to Cloud revenue this quarter.
+**What happened:** On Thursday, **AWS launched the Amazon Ergo model generally available on Amazon Bedrock** and introduced **AWS Greenlight for governing AI agents**, as part of a broader push to move agents from pilots to fleet-scale operations (Ecommerce News Asia; AWS). Ergo is an **open-weight model for software engineering and agentic workflows**, runnable through Bedrock or on customer infrastructure, which AWS says performs strongly on public agentic benchmarks including **DeepSWE, AutomationBench-AA, and Terminal-Bench Science 0.1** and ranked first among open-weight models on internal holdback evaluations spanning retail to chip design. Pricing/throughput: **400+ output tokens per second at $1/M input and $3/M output on Bedrock**, with a **turbo mode hitting 2,200 output tokens/sec in limited preview**; AWS claims Ergo completes tasks **50% faster at 10% lower cost than Kimi K3.1 Pro** and **3.5x faster than Opus 5.5 at one-tenth the cost**. Open weights can be customized via SageMaker AI. Around the model, AWS shipped the agent-governance stack: **Bedrock Gateway (limited preview)** for managed model access with per-user/group budgets, **smart routing within Anthropic and OpenAI model families** by complexity, plus new tooling for **model routing, spending controls, agent identity, testing, and compliance**.
 
-**Why it matters:** This is the moment the enterprise-agent race stopped being about chat and started being about **employment**: agents with email addresses, calendars, and scoped credentials are how AI work gets audited, offboarded, and billed. Google's decision to route tasks to Claude and (next week) OpenAI models inside its own agent concedes nothing about model supremacy — it's a bet that the distribution layer (Workspace + identity + admin console) is where enterprise value accrues.
+**Why it matters:** Ergo's GA completes the arc that started with its December 8 open-weight release: the strongest open-weight agentic-coding models now ship with hyperscaler-grade throughput economics ($1/$3 per M tokens at 400+ tok/s). But the more consequential piece is Greenlight + Bedrock Gateway — **agent identity, budgets, and compliance tooling is the missing enterprise layer for fleets of coding agents**, and AWS is betting that governance, not raw model quality, is what unlocks multi-team agent deployment. The open weights also mean Ergo escapes Bedrock lock-in entirely.
 
 **Sources:**
-- https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html
-- https://axios.com/2026/12/09/google-gemini-agent-openai-anthropic
-- https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates
-- https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
+- https://ecommercenews.asia/story/aws-launches-ergo-model-greenlight-for-ai-agents
+- https://dailyai.report/archive/2026-12-10
 
 ---
 
-### 2. MiniMax's 53-Page "Harness Engineering" Report: Same Model, 57.1% Fewer Tokens, Score Within Margin of Claude Code (Dec 8–9)
+### 2. Google Ships Gemini Transcribe 1 and Transcribe Live 1 — Frontier Speech-to-Text for Voice Agents and Long-Form Audio (Dec 10–11)
 
-**What happened:** MiniMax published the technical report **"MiniMax Code: Harness Engineering for Agent Efficiency"** (added to the MIT-licensed repo December 8; announced December 9), arguing that the agent harness — not the model — sets the efficiency frontier (aicoder.com; tpsreport.news; Sulat; ayar.news). The experiment runs **one M4 checkpoint through eight mainstream coding harnesses on 230 tasks**: scores converge in a narrow band (Claude Code 58.18%, oh-my-pi 57.64%, MiniMax Code 57.59%, OpenCode 56.96%, Codex 56.90%, DeepSeek Harness 56.87%, pi 54.19%, Hermes 53.89%) **while per-task token spend varies nearly threefold**. MiniMax Code posts **20.68M raw tokens per task vs Claude Code's 48.23M (−57.1%)**, and a cache-weighted cost of 5.01M vs 11.16M (−55.1%). The report splits whole-system efficiency into three layers: **token efficiency** (eliminating quadratic context re-reading via frozen prompt/tool catalogs, BM25-ranked on-demand tool loading, cache-friendly compaction at 95% context, and programmatic tool calls in a QuickJS sandbox), **attention efficiency** (the "Bunny" multi-workline coordinator keeps working state in a SQLite ledger and delegates to cheaper workers — a ~90/10 coordinator/worker token split), and **leverage efficiency** (packaging proven workflows as skills, plugins, and Mini Apps). Every optimization must pass a **non-inferiority quality gate**. A browser-use experiment shows programmatic tool calling cutting one repo-forking task from **132 model requests to 26 and 15.9M tokens to 1.43M**.
+**What happened:** Google launched **two new speech-to-text models: Gemini Transcribe Live 1** for real-time streaming (phone calls, voice agents) and **Gemini Transcribe 1** for prerecorded audio (The Neuron; lgtm.news; Bles Software Daily AI Roundup). Live 1 **ranks #1 on Voice Arena for streaming**, staying accurate with accented speech and background chatter; the batch model handles **recordings up to 8 hours per request**, with **word-level timestamps, speaker diarization for up to 8 speakers** (in recordings under 15 minutes), **up to 1,000 custom vocabulary terms** for niche jargon, and processing **~30% faster than Gemini 3.5 Transcribe**. Google is also building the models directly into the Gemini app. Separately, Google confirmed the **AI Ultra pilot that lets subscribers run Gemini 4 inside third-party coding agents** — Amp, Vercel's fx, Hermes Agent, omp, OpenClaw, OpenCode, and Pi — with a **separate monthly allowance that does not consume Gemini app/AI Studio/Antigravity limits**, running through **January 9, 2027**; the connection permits model use only, not access to private Gmail/Drive data.
 
-**Why it matters:** The report's real contribution is a measurement argument: with the model held constant, **harness choice is a 2–3x cost decision hidden inside score parity** — and it reframes agent efficiency as "accepted work per unit of scarce resource," including the human attention tax. Caveats matter, though: all figures are vendor-reported with no independent replication yet, the 0.59-point gap to Claude Code spans zero, and against Codex the token saving shrinks to 3.0% (0.4% weighted). Expect rivals to publish their own harness-vs-harness tables now that the metric exists.
+**Why it matters:** Sub-second streaming accuracy under noise is the unlock for real-time voice agents that can survive real phone lines, and 8-hour batch transcription with 1,000 custom terms targets the enterprise meeting/call-archive market directly. The Ultra pilot is the strategic story: **Google is distributing Gemini 4 through rival and open coding harnesses** — the same "distribution layer" play as the Gemini agent rollout, extended to the developer toolchain, with a hard January 9 end date that makes it a now-or-never evaluation window.
 
 **Sources:**
-- https://aicoder.com/news/news-20261209-minimax-code-open-source-harness-technical-report-57-percent-fewer-tokens-than-claude-code
-- https://tpsreport.news/news/minimax-code-harness-engineering-report-eight-harnesses-230-tasks
-- https://news.sulat.com/2026/12/09/minimax-code
-- https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report.pdf
+- https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/
+- https://lgtm.news/daily/2026-12-11
+- https://roundup.bles-software.com/journal/2026-12-11/
+- https://aihot.news/daily/2026-12-10
 
 ---
 
-### 3. Red Hat AI 3.6: OpenShell Sandboxes for Autonomous Agents, MCP Gateway Hits GA (Dec 8)
+### 3. Midjourney V9: Live Previews While You Type, 4K Upscaling, and a Thinking Mode (Dec 9–10)
 
-**What happened:** Red Hat announced **Red Hat AI 3.6**, extending its enterprise AI platform to bring autonomous agents under operational control (Red Hat press release; SiliconANGLE; Unite.AI). The centerpiece is **OpenShell (technology preview)**: it runs *existing* agent frameworks inside isolated execution sandboxes where administrators define file access, service connections, and executable programs; it adds **delegated identities**, browser-based admin controls, credential handling that never exposes secrets to the agent, and support for **air-gapped/disconnected deployments** — no code or SDK rewrites required. **MCP Gateway reaches general availability**, screening tool-call traffic, validating caller identity, applying tool-level validation and content guardrails, and adding full MCP server lifecycle management (ownership, versioning, retirement) plus a tool registry/catalog. A new **AI Gateway (preview)** translates APIs across providers — OpenAI Responses API and Anthropic Messages API — with streaming-aware translation and model aliases, while **multi-cluster Models-as-a-Service** routing enforces data residency by failing closed when no eligible cluster remains. General availability is expected later this month. OpenShell comes from the NVIDIA-donated CNCF project of the same name, and Red Hat's "bring your own agent" (BYOA) strategy already has case studies running third-party harnesses (Omnigent over Claude Code, Codex, Pi, Goose) in OpenShell on OpenShift.
+**What happened:** **Midjourney released its V9 image models**, headlined by **live image previews inside the prompt bar** on a redesigned website — you watch a visual interpretation form as you type instead of waiting for a full generation (The Neuron; vcdx133; The Defiant). Per Midjourney's model documentation, **V9 accepts prompts up to 4x longer than V8.2**, renders text/typography more reliably, and adds a **Thinking mode for complex, long-horizon instructions**. A new upscaler pushes resolution to **4,096 pixels**, replacing the previous 2K options, and the updated editing model **maintains faces and character details more consistently** — though editing a V9 image still outputs a V8.2 image. **V9 is now the default model**, with V8.2 still available, and the redesigned site is rolling out gradually; Midjourney gave existing subscribers 25 free images to try it.
 
-**Why it matters:** This is the enterprise-governance answer to agent sprawl: **isolate where agents execute (OpenShell), govern which tools they can reach (MCP Gateway GA), and normalize model access across providers (AI Gateway)** — all on open infrastructure. The fail-closed multi-cluster routing and delegated identities are the pieces IT auditors will ask for first; the GA MCP Gateway is a signal that MCP tool governance has moved from experiment to product requirement.
+**Why it matters:** Live previews collapse the generate-inspect-rewrite loop that dominates iterative image work — the interface, not just the weights, is the upgrade. The 4x prompt length plus Thinking mode pushes Midjourney into complex-scene territory previously reserved for instruction-tuned LLMs, and character-consistent editing matters most for the recurring-character/brand use cases where Midjourney has real commercial pull. The V9-edit-outputs-V8.2 wrinkle is a versioning debt worth watching.
 
 **Sources:**
-- https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36
-- https://siliconangle.com/2026/12/08/red-hat-expands-ai-platform-to-govern-autonomous-agents-and-distributed-inference
-- https://www.unite.ai/red-hat-ai-3-6-previews-agent-sandboxes-and-multicluster-routing
-- https://www.redhat.com/en/blog/ai-agents-are-reshaping-enterprise-applications-red-hat-ai-evolving-them
+- https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/
+- https://vcdx133.com/2026/12/10/ai-daily-dec-10-2026/
+- https://thedefiant.io/frontier/ai/midjourney-v9-adds-live-image-previews-and-4k-upscaling
+- https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi
 
 ---
 
-### 4. Upstage Publishes Solar Mini 4.5 Tech Breakdown: 3B-Active Hybrid-Attention Model at 24.45 Intelligence Index, Free in Hermes Until Jan 6 (Dec 9)
+### 4. Black Forest Labs FLUX 3.1 Video: Sound-Aware Reference-to-Video in One Request (Dec 10)
 
-**What happened:** Upstage shipped the technical breakdown it promised December 8 for **Solar Mini 4.5**, settling at **24.45 on the Artificial Analysis Intelligence Index v5.0.2** (iadecider.com; upstage.ai blog). The model **activates 3B of its 34B parameters per token**, stays text-only, and lands just under Qwen4-35B-A3B's 25 at extra-high reasoning effort with the same 3B active. Its long-context story is **hybrid attention: Solar Delta Attention layers plus Solar Sparse Attention**, with the kernel open-sourced as **FlashSDA (MIT)** and the paper on arXiv (2612.08728). Upstage benchmarked inputs up to **1M tokens** while the hosted API caps input at 524,288. Pricing: **$0.10/M input and $0.40/M output tokens, 90% off through December 15** on Upstage Console and OpenRouter, and **free in Hermes Agent via Nous Portal until January 6** — a four-week zero-inference-cost window for compact agents.
+**What happened:** **Black Forest Labs released FLUX 3.1 Video**, a reference-to-video model that **combines images, video clips, and audio recordings in a single request to generate video with sound**, maintaining **character and product consistency across shots** (BFL blog; The Neuron; Atlasnote). The **Quality and Fast versions took the top two spots in selected multi-reference video-generation tests on the Artificial Analysis Intelligence platform**. The model supports **clips up to 20 seconds**, though BFL says shorter clips built from one to three references produce the strongest results, and longer/more complex scenes remain challenging. It landed the same news cycle as ShengShu AI's open-sourced **Vidu S3** real-time 1080p streaming video model, making video generation a two-front race this week.
 
-**Why it matters:** The 3B-active/34B-total sparse-MoE recipe is now a crowded, well-documented lane (Qwen4, Solar Mini, Ling-3.2-Flash), and Upstage's contribution is the open attention-kernel work plus aggressive free-tier economics aimed at agent developers. For anyone running always-on agent fleets, a free month of a competent compact model is a real budget lever — the January 6 deadline makes it a now-or-not decision.
+**Why it matters:** Audio-aware generation with cross-shot identity consistency is the difference between demo clips and usable product/marketing video — FLUX 3.1 treats sound as a first-class reference input rather than a post-processing step. For connected-clip video pipelines, reference-conditioned consistency is the capability that matters most, and BFL's top-two platform placement gives it the benchmark high ground over open-weight rivals shipping the same week.
 
 **Sources:**
-- https://upstage.ai/blog/en/solar-mini-4-5-tech-blog
-- https://iadecider.com/ai-news/2026/12
-- https://artificialanalysis.ai/models/solar-mini-4-5
+- https://bfl.ai/blog/flux-3-1-video
+- https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/
+- https://atlasnote.ai/en/brief/2026-12-10-daily
+- https://aihot.news/items/wd9ocbtzpxyw2u651kk63jz5h
 
 ---
 
-### 5. Nano Banana 3 Goes Global in Google Search; December 8 Open-Weight Wave Adds Nex N3-266B, Sage-Evolve-35B, LingDT-Decision-Fast (Dec 8–9)
+### 5. Meta's Muse Ember 1.1 Cuts Agent-Subtask Costs 30%; MiniMax Open-Sources MFlashKV; Mistral Ships Clipstral (Dec 10)
 
-**What happened:** Two days of follow-through on yesterday's launches. **Google's Nano Banana 3 — its "best and most precise image model yet" — is now rolling out globally in Google Search**, with cited improvements in instruction following, character consistency, and real-world knowledge, plus transparent-background support; users can create images from Search, via the plus menu or AI Mode, or through Google Lens (aigazz.com/Google Keyword). In the Gemini app, standard users get up to 4 images per run and AI Pro/Ultra subscribers up to 10, for all users 18+ (SmartScope). Separately, the December 8 open-weight release wave continued: **Nex AGI released Nex N3-266B-Base (1.0M context)**, **Shanghai AI Lab released Sage-Evolve-35B**, and **Ant Digital released LingDT-Decision-Fast-1.0** — three more entries in a month that has now produced 13 open-weight releases per AIFOD's tracker, following Qwen4-35B-A3B (Apache 2.0), Amazon Ergo, MiniMax M4, GLM 5.4, and Ant's 560B Ling-3.2-Flash (MIT).
+**What happened:** Three efficiency-focused releases landed December 10. **Meta released Muse Ember 1.1**, its small model for agent subtasks: **list pricing drops 30% to $0.07/M input tokens**, the 1.0 long-prompt surcharge is removed, and Meta claims **roughly half the cost per task** of the first version; the proprietary multimodal model carries a **1M-token context** and scores **54.0 on Terminal-Bench 4.1-AA vs 33.3 for Claude Haiku 5.5**, though it trails Haiku on FrontierCode 2.0.1-AA (29.7 vs 34.9) (AIBriefs; The Verge via vcdx133). **MiniMax open-sourced MFlashKV**, moving KV cache from HBM to SSDs — extending its harness-efficiency push (covered in the December 9 edition) down into the memory hierarchy. And **Mistral released Clipstral, a 1.2B open-weight multimodal embedding model** for text/image retrieval (AIBriefs). The same day, **Perplexity launched Perplexity for Security**, an agent platform for security workflows, and **Databricks made Genie Code CLI generally available** for local AI coding.
 
-**Why it matters:** Putting Nano Banana 3 into Search itself turns image generation into a default consumer behavior at Google scale — the distribution play matters more than the benchmark. Meanwhile the open-weight pipeline (266B-base, 35B-evolve, decision-specialized models) shows the release cadence has industrialized: labs are now shipping base models, instruction-tuned variants, and decision/agent-specialized checkpoints within the same week.
+**Why it matters:** The sub-$0.10/M-input tier is consolidating around agent *subtasks* — classification, extraction, routing — where a 54.0 Terminal-Bench score at half the cost per task beats a frontier model. MFlashKV signals the next cost frontier: **inference economics are moving from prompt engineering into storage-hierarchy engineering**, exactly the "accepted work per unit of scarce resource" framing MiniMax's harness report argued for. For teams running agent fleets, the December 10 cohort (Ember 1.1, MFlashKV, Clipstral) is a coherent cheap-and-fast stack.
 
 **Sources:**
-- https://aigazz.com/items/wf7gqpvn22yrmbb3tbtxtngk9
-- https://smartscope.blog/en/blog/nano-banana-3-rolling-out-gemini-december-8-2026/
-- https://llm-releases.com/
-- https://af.net/realtime/ai-model-releases-december-2026/
+- https://aibriefs.news/ai-news-today
+- https://vcdx133.com/2026/12/10/ai-daily-dec-10-2026/
+- https://dailyai.report/archive/2026-12-10
 
 ---
 
 ## New Use Cases
 
-- **AI co-workers with corporate identity:** Google's team minis — own email address, Drive, Calendar, zero default access to private data — are the first mainstream product to treat an agent as an *employee record*: provisioned, scoped, and revocable like a human account. Expect HR/IT processes (onboarding, offboarding, audit) to be rebuilt around this pattern.
-- **Cross-lab model routing inside one agent:** The Gemini agent auto-selecting between Gemini 4, Claude Opus 5.5/Sonnet 5.5, and (from Dec 14) OpenAI models per task makes "best model for the job" a runtime decision — enterprises can standardize on one agent surface while hedging model risk.
-- **Sandboxed BYOA (bring your own agent):** Red Hat's OpenShell + MCP Gateway combination lets enterprises run third-party agent harnesses (Claude Code, Codex, Pi, Goose via Omnigent) inside infrastructure-controlled sandboxes with governed tool access — the template for allowing agent adoption without shadow IT.
-- **Harness-efficiency budgeting:** MiniMax's report gives platform teams a new metric — *accepted work per token and per unit of human attention* — turning harness choice into a line-item cost decision (2–3x token variance at score parity) rather than a developer preference.
-- **Free-window agent prototyping:** Upstage's Solar Mini 4.5 free tier in Hermes Agent through January 6 (then $0.10/$0.40 per M tokens, 90% off through Dec 15) lowers the cost of building and testing always-on compact-agent fleets to zero for four weeks.
-- **Zero-click web-server compromise as a threat model:** NemesIIS (see Security Watch) demonstrates single-request, unauthenticated RCE on default-configuration IIS with trivial SYSTEM escalation — a concrete case for treating web-server patch latency as wormable risk, not routine maintenance.
+- **Governed agent fleets on Bedrock:** AWS Greenlight + Bedrock Gateway turn agent identity, per-team budgets, and compliance evidence into managed services — the operational pattern for running hundreds of coding agents across an organization without a billing or identity surprise.
+- **Gemini 4 inside rival harnesses:** The AI Ultra pilot (through Jan 9, 2027) lets developers run Gemini 4 in OpenCode, Amp, Pi, Hermes, and five other third-party agents on a separate allowance — a low-risk way to benchmark frontier models against your current harness before committing.
+- **Real-time voice agents that survive phone lines:** Gemini Transcribe Live 1's #1 Voice Arena streaming rank with accent/background-noise robustness targets exactly the production gap (noisy PSTN audio) that has kept voice agents out of contact centers.
+- **Private, encrypted coding agents:** Proton launched **Lumo Code**, an open-source terminal coding agent (macOS/Windows/Linux) whose requests are **end-to-end encrypted on-device** before hitting Lumo 2.0 Max inference in Switzerland and the EU; it also supports third-party OpenAI/Anthropic models plus local Ollama/LM Studio backends, MCP integrations for GitHub/Jira/Slack/Sentry, a CI-monitoring "Hunting" mode, and **signed activity logs verifiable via `lumo verify`** (CyberInsider; AI Weekly). For regulated shops, auditable + encrypted + local-backend optionality in one open-source agent is a new template.
+- **Deterministic AI security auditing:** Cloudflare open-sourced a rebuilt **security-audit-skill** that replaces prompt-driven auditing with a **code harness** — no dedicated security model required — finding **7 of 10 known, already-fixed vulnerabilities in blind tests** at **$15–$100 per full audit**, with ~90% run-to-run consistency vs ~50% for tested open-source alternatives (Cloudflare blog; AIHOT). Security review becomes a repeatable, budgetable pipeline step.
+- **Agents as first-class cloud workloads:** Claude Managed Agents for Amazon Bedrock entered preview — Anthropic's managed agent loop running under an IAM role with tools in a controlled environment and private systems behind AgentCore Gateway (rclabs.ai daily) — normalizing "agent as a workload with cloud-native auth" alongside Lambda and ECS.
 
 ---
 
 ## Top Rated GitHub Projects Leveraging Agentic/Gen AI
 
-- **[magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)** — ★ 14,509 (live GitHub API, Dec 9), Rust, Apache-2.0. Open-source inference engine that spreads ultra-sparse MoE models across GPU VRAM, RAM, and SSD with expert prefetching, per-chip auto-tuned kernels, and one-click hookup to Pi, OpenCode, Hermes, and Codex. GitHub Trending Rust #1 for three straight days; +5,902 stars in 30 days; released @magnitudedev/cli@0.3.21 on Dec 9 (rising.dev; gitnova.dev).
-- **[MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)** — ★ 2,656 (live API), TypeScript, MIT. The agent harness behind the 57.1%-fewer-tokens report: Bunny multi-workline coordinator with SQLite working-state ledger, programmatic tool calling, cache-friendly compaction — shipped beside the TUI, headless CLI, TS/Python SDKs, and an ACP server (v0.8.5, Dec 7).
-- **[BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)** — ★ 9,739 (live API), Python, Apache-2.0. Autonomous red-team agent executing realistic attack chains (recon → exploitation → privilege escalation → lateral movement → C2) in a hardened Kali sandbox with persistent tmux sessions and operator-approved RoE; ~+713 stars today (pmer.cn daily board).
-- **[jackwener/OpenCLI](https://github.com/jackwener/OpenCLI)** — ★ 33,013 (live API), JavaScript, Apache-2.0. Turns any website into a CLI and lets agents (Claude Code, Cursor, MCP) automate your logged-in Chrome; 170+ built-in site adapters; ~+576 stars today, +1,541 in 30 days.
-- **[pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)** — v2.80.0 released Dec 8–9: built-in plugins for CDPBrowser, OpenRouter decision models, and Gemini-4-live support, plus workflow, tooling, and compaction improvements (aiunderstanding.org tracker).
-- **[nightly-labs/openbot](https://github.com/nightly-labs/openbot)** — ★ ~2.6k, TypeScript, local-first desktop workspace for persistent AI teammates (Codex, Claude, Grok) with task queues, browser control, and agent-to-agent collaboration; still trending after yesterday's ~777 stars/day.
-- **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** — ★ ~216k, TypeScript. Knowledge infrastructure connecting agents to the web; sustained ~969 stars/day through early December.
+- **[magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)** — ★ 17,368 (live GitHub API, Dec 11), Rust, Apache-2.0. The ultra-sparse-MoE inference engine that spreads models across GPU VRAM, RAM, and SSD — **+2,859 stars in two days** since the Dec 9 edition (14,509), still the fastest-rising inference repo on the platform; one-click hookup to Pi, OpenCode, Hermes, and Codex.
+- **[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)** — ★ 84,801 (live API), JavaScript, MIT. Cloudflare's rebuilt coding-agent security-audit skill: multi-phase audits as a deterministic code harness with independently verified, machine-readable findings; 7/10 on blind-tested known vulnerabilities at $15–$100 per audit (see New Use Cases).
+- **[firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)** — ★ 219,369 (live API), TypeScript, AGPL-3.0. Knowledge infrastructure connecting agents to the web; still compounding at ~900+ stars/day.
+- **[jackwener/OpenCLI](https://github.com/jackwener/OpenCLI)** — ★ 33,138 (live API), JavaScript, Apache-2.0. Turns any website into a CLI and lets agents automate your logged-in Chrome; 170+ site adapters.
+- **[BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)** — ★ 10,949 (live API), Python, Apache-2.0. Autonomous red-team agent running full attack chains in a hardened Kali sandbox; +1,210 stars since Dec 9 as NemesIIS exploitation dominates security news cycles.
+- **[MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)** — ★ 3,272 (live API), TypeScript, MIT. The harness behind the 57.1%-fewer-tokens report; +616 stars since Dec 9, now shipping alongside the MFlashKV KV-cache-to-SSD release.
+- **[QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)** — ★ 2,455 (live API, Dec 11). Alibaba's Qwen-SVG: one model that represents **images, video, text, and audio as a single SVG code stream** (`<path>` for shapes, `<animateTransform>` for motion, a custom `<cosine>` element whose quantized coefficients decode to speech/music); repo demos reconstruct 73,168 Mandarin audio samples from 107 lines of SVG. Report + README only so far — no weights or code yet.
+- **[apple-aiml-research/ml-simplefold](https://github.com/apple-aiml-research/ml-simplefold)** — ★ 1,091 (live API), Python, MIT. Apple's **SimpleFold2**, a flow-matching biomolecular co-folding model built **exclusively from general-purpose transformer blocks** (no pair representations or equivariant modules), predicting all-atom structures for proteins, DNA, RNA, and ligands; runs natively on Apple silicon via MLX.
 
-*(Star figures verified against the live GitHub API Dec 9 except where noted; trending counts are point-in-time snapshots.)*
+*(Star figures verified against the live GitHub API on Dec 11; deltas measured against the Dec 9 edition.)*
 
 ---
 
@@ -104,43 +103,61 @@
 
 *Secondary section — carried forward from the main report. Focus: severe, newly disclosed or newly confirmed vulnerabilities with broad worldwide impact.*
 
-### 🚨 NEW — patch immediately: NemesIIS pre-auth zero-click RCE in IIS/ASP.NET — CVE-2026-142748 (patched Dec 8; full exploits circulating; SANS Infocon YELLOW)
+### 🚨 NEW — patch immediately: second IIS zero-day CVE-2026-105519, exploited before a fix existed — out-of-band update Dec 10; KEV due Dec 13
 
-**What:** Microsoft disclosed **CVE-2026-142748** on December 8 — a **pre-authentication remote code execution flaw in the ASP.NET runtime compilation pipeline on Microsoft IIS**, dubbed **NemesIIS**. BleepingComputer reports it can be exploited with **a single unauthenticated HTTP request** to breach corporate applications built on IIS/ASP.NET — "from Exchange email to RD Web Access." GreyNoise observed exploitation **within hours of disclosure**; a working code-execution exploit (not just PoC) is circulating, and SANS ISC raised the Infocon threat level to **YELLOW** because the flaw "can be easily made wormable" (dshield.org diary, Dec 9). **Every Microsoft IIS server running ASP.NET on .NET Framework without the December patch is vulnerable** — the only safe configurations are patched installs or ASP.NET Core on .NET 5+. The default app-pool account holds `SeImpersonatePrivilege`, so escalation from the web app to **SYSTEM is trivial** on a reachable, unpatched server.
-**Remediate now:** (1) Apply Microsoft's **December 8 patch bundle** to every IIS/ASP.NET (.NET Framework) server — today. (2) If the server was publicly exposed before patching, **rotate the MachineKey**: attackers may have dumped it and can achieve RCE via deserialization *even after* patching. (3) Hunt for compromise on internet-facing IIS hosts (GreyNoise/Previdian logged 126 attempts from 16 IPs within hours; no successful attacks confirmed by Previdian as of Dec 9, but assume exposure).
-- https://dshield.org/diary.html?storyid=30076
-- https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/
-- https://cybersixt.com/briefing/2026-12-09
+**What:** Two days after Patch Tuesday fixed NemesIIS, Microsoft pushed an **out-of-band update on December 10 for CVE-2026-105519**, an **improper-resolution-of-path-equivalence flaw (CWE-41) in IIS** that lets an **unauthenticated remote attacker bypass application access restrictions** and — depending on configuration — disclose data, crash the service, or **execute code** (MSRC; BleepingComputer; Beazley; SecurityOnline). Microsoft rates it **Critical (CVSS 3.1: 8.1)** and confirms **active exploitation**; **CISA added it to KEV the same day the CVE was published — the fastest turnaround in the catalog — with a federal due date of December 13**. Exploitation requires apps using **ASP.NET Forms authentication together with configuration-based access restrictions** (the classic `<location>`/`<authorization>` rules in web.config), so exposure is narrower than NemesIIS but still spans **Windows 10/11 and Windows Server 2016–2025 with IIS installed**. Public exploit details are circulating (Vulners lists GitHub entries dated Dec 10; Tenable has not verified a claimed PoC). Microsoft's Defender detection: **Exploit:Win32/IISMemLeak.BT**.
+**Remediate now:** (1) Install the **December 10 out-of-band update** on every IIS server — internet-facing first; the packages are **cumulative**, so systems that missed Tuesday's NemesIIS fix get both in one restart. Per-version KBs: **KB5143579/KB5143587 (hotpatch)** for Win11 24H2/25H2/26H2, **KB5143580/KB5143588 (hotpatch)** for Server 2025, **KB5143584** for Server 2022, **KB5143582** for Server 2019/Win10 1809, **KB5143581** for Server 2016/Win10 1607, **KB5143583** for Win10 21H2/22H2. (2) **Restart — Microsoft warns "you are not protected until the restart is complete."** (3) Inventory apps using Forms auth + config-based access rules (the exposed class). (4) Interim: custom **Azure Front Door WAF rule** per MSRC guidance — a stopgap, not a fix.
+- https://labs.beazley.security/advisories/BSL-A1263
+- https://securityonline.info/cve-2026-105519-microsoft-iis-rce-exploited
+- https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/
+- https://windowsforum.com/news/windows-11-kb5143587-hotpatch-fixes-actively-exploited-iis-vulnerability-cve-2026-105519.456421/latest
 
-### 🚨 NEW/CONFIRMED — actively exploited Azure API Management secrets exposure — CVE-2026-139934 (CVSS 9.8, KEV Dec 4; platform-side fix Nov 19; ROTATE SECRETS)
+### 🚨 ESCALATED — NemesIIS CVE-2026-142748: from attempts to mass compromise (2,261 hosts), CISA "patch now" alert; KEV due TOMORROW Dec 12; stolen machine keys survive patching
 
-**What:** CISA added **CVE-2026-139934** to the KEV catalog December 4 (federal due date already passed Dec 7), confirming active exploitation of an **incorrect-authorization (EoP) flaw in Azure API Management Classic** (Developer, Basic, Standard, Premium tiers; APIM v2 and Consumption are NOT affected). An **unauthenticated remote attacker** can send crafted requests to perform unauthorized administrative operations — **including accessing and managing stored secrets**: API subscription keys, backend credentials, client secrets for identity/OIDC providers, and Azure Key Vault references (Dark Reading; SC Media; MS-ISAC 2026-144). Microsoft identified the issue Nov 18, deployed a **platform-side mitigation Nov 19** (no customer patch exists or is needed), and notified customers privately (Service Health MZK9-GH0). Norway's security authority reports attackers have already used it **against energy companies**. The critical caveat: **the fix does not invalidate credentials stolen before Nov 19 — they remain valid until rotated.** Security commentary also flags the AI angle: APIM is frequently used as an AI gateway or to expose internal APIs as MCP servers, so a silently redirected tool can compromise agents downstream.
-**Remediate now:** Treat this as a **credential-compromise incident, not a patching exercise**: check Service Health MZK9-GH0 for instance exposure; **rotate every secret stored in APIM and every Key Vault secret it references**; review logs and investigate every system those credentials can reach; consider migrating to APIM v2/Consumption tiers.
-- https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog
-- https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
-- https://www.cisecurity.org/advisory/a-vulnerability-in-microsoft-azure-api-management-could-allow-for-privilege-escalation_2026-144
+**What:** Yesterday's "exploitation within hours" story has become **mass exploitation**. Microsoft changed its advisory to **"Exploited: Yes"** on December 10 and CISA published a **stand-alone alert urging immediate patching** of the ASP.NET/.NET Framework code-injection flaw (CISA; UofT Security; The Hacker News; Carthage Electronics). **Huntress counted 2,261 compromised hosts by early Dec 10**; GreyNoise logged **2,190 IPs probing or exploiting**, one honeypot operator recorded **12,000+ attempts from 773 addresses in 47 countries**, and CrowdStrike says ~half of confirmed compromises are in the US. Attackers are **stealing ASP.NET machine keys, writing web shells, and installing TDGate, Cobalt Strike, and cryptominers**. Critical caveats: **Windows Server 2012/2012 R2 are vulnerable, actively exploited, and have no Microsoft fix** (a 0patch micropatch is the only option); a **second flaw fixed the same day, iis2bleed (CVE-2026-145705, CVSS 7.5)**, leaks **web.config including machine keys and database passwords** over HTTP/2 and HTTP/3 via HTTP.sys and needs the **December Windows cumulative update** (not the .NET one); and **a stolen machine key still works after patching** — deserialization RCE persists until you rotate.
+**Remediate now:** (1) Apply the **Dec 8 .NET Framework updates + December Windows cumulative update** and **restart** — internet-facing IIS by end of day today. (2) **Rotate ASP.NET machine keys** on every exposed host, then hunt for web shells and the IOCs above. (3) Assume breach for any server reachable before patching. (4) KEV federal due date is **December 12 — tomorrow**.
+- https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
+- https://security.utoronto.ca/advisories/critical-rce-in-microsoft-iis-and-asp-net-nemesiis
+- https://carthageelectronics.com/december-10-2026-cve-threat-brief
+- https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html
 
-### 🚨 Context: Microsoft December 2026 Patch Tuesday — record 1,541 flaws, four zero-days (Dec 8); Exchange OWA CVE-2026-145693 STILL UNPATCHED, federal deadline TOMORROW Dec 10
+### 🚨 NEW — Fortinet FortiManager/FortiAnalyzer auth bypass CVE-2026-147577 (CVSS 9.6) exploited in the wild; KEV due Dec 13; second 9.8 flaw reaches 7.2
 
-**What:** Microsoft's final 2026 Patch Tuesday addressed a **record-breaking 1,541 vulnerabilities including two zero-days exploited in attacks** (BleepingComputer; The Register counts 1,329 CVEs in its tally — outlets differ on aggregation). The two exploited zero-days: the Azure APIM flaw above, and **CVE-2026-145693, the Exchange OWA XSS** — which remains **without a permanent fix**. Microsoft has re-enabled the emergency CSP mitigation despite known side effects (calendar printing and image display breakage). **CISA's federal remediation deadline is December 10 — tomorrow.** Exchange 2016/2019 are vulnerable, out of support, and will never be patched; Exchange Online is not affected.
-**Remediate now:** For the OWA zero-day: verify the **Exchange Emergency Mitigation Service** applied M2 (`Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked`), or run **EOMT v26.12.07.1557+** (`.\EOMT.ps1 -CVE "CVE-2026-145693"`) on air-gapped/EEMS-disabled servers; plan to decommission or isolate Exchange 2016/2019; assume breach for exposed OWA servers without verified mitigation on/after Dec 6. For Patch Tuesday generally: deploy the December updates to all Windows/IIS/ASP.NET estates today — NemesIIS makes patch latency the top wormable risk.
-- https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/
+**What:** Fortinet disclosed **CVE-2026-147577** (advisory **FG-IR-26-290**), an **improper-authentication (CWE-287) flaw in the FortiManager and FortiAnalyzer admin interfaces** allowing an **unauthenticated attacker to execute unauthorized code or commands via crafted HTTP/HTTPS requests**; Fortinet confirms it was **found being exploited in the wild on FortiManager** (SecurityAffairs; Fortinet PSIRT; BleepingComputer). **CVSS 9.6; added to KEV Dec 10, federal due Dec 13.** Affected: **FortiManager/FortiAnalyzer and Cloud versions 8.0.1–8.0.2 and 7.6.8** (7.4 and 7.2 branches unaffected by this CVE). Fortinet published **four attacker IPs and one file IOC: `/tmp/a_auth_keys.bak`** (check with `diagnose system filesystem list tmp`). A **second, more severe Fortinet flaw CVE-2026-149137 (CVSS 9.8) reaches back to the 7.2 branch** and should be checked in the same advisory sweep.
+**Remediate now:** Update to **FortiManager/FortiAnalyzer 8.0.3+ or 7.6.9+**; review the FG-IR-26-290 IOCs for compromise; check 7.x estates against CVE-2026-149137 as well.
+- https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html
+- https://fortiguard.fortinet.com/psirt/FG-IR-26-290
+- https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/
+
+### 🚨 NEW — CISA KEV Dec 10 batch: Palo Alto PAN-OS SAML signature flaw CVE-2026-0342 (due Dec 24) + JetBrains TeamCity CVE-2026-136858 (due Dec 13)
+
+**What:** Alongside the IIS and Fortinet entries, CISA's December 10 KEV update (catalog version **2026.12.10**, now **1,825 entries**) added **CVE-2026-0342** — an **improper verification of cryptographic signature in PAN-OS SAML authentication** letting an unauthenticated attacker cause **denial of service or make the firewall issue unauthorized requests to internal services** (CWE-347; federal due **Dec 24**) — and **CVE-2026-136858**, the **JetBrains TeamCity authorization bypass through user-controlled key** already carried forward as exploited (federal due **Dec 13**; update to **2026.1.7 / 2026.2.3 / 2026.3** or install the security patch plugin). Three of Thursday's four additions are due **Saturday, December 13**.
+**Remediate now:** Apply Palo Alto's guidance for CVE-2026-0342 per security.paloaltonetworks.com; prioritize internet-facing PAN-OS and any SAML-authenticated management paths. TeamCity shops: patch to the fixed trains now — the KEV clock is 48 hours out.
+- https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog
+- https://security.paloaltonetworks.com/CVE-2026-0342
+- https://dailyciso.com/kev/2026-12
+
+### ⚠️ NEW — Linux kernel TCP/IP pair CVE-2026-143204 / CVE-2026-143466 (CVSS 7.8): local root, public exploit, no user namespaces needed
+
+**What:** Researcher Hyunwoo Kim published working exploits for **two Linux TCP/IP flaws — CVE-2026-143204 and CVE-2026-143466, both CVSS 7.8** — that let an ordinary local user escalate to root; unlike many kernel bugs, **they do not require user namespaces**, so the usual hardening trick does not stop them (The Hacker News via Carthage Electronics). His public exploit targets **Ubuntu 26.04**. **Fixed kernels shipped late last week**: Debian **6.1.194-1** (Debian 12) and **6.12.121-1** (Debian 13); **Ubuntu had not shipped a fixed package as of Dec 10**.
+**Remediate now:** Debian users: install the fixed kernels above and reboot. Ubuntu users: no fixed package yet — restrict untrusted local access (containers, multi-tenant hosts) until it lands, and watch for the USN.
+- https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html
+- https://carthageelectronics.com/december-10-2026-cve-threat-brief
+
+### 🚨 Carry-forward, federal deadline PASSED (Dec 10): Exchange OWA zero-day CVE-2026-145693
+
+The Exchange OWA XSS zero-day from December Patch Tuesday reached its **CISA federal remediation deadline yesterday, December 10, and remains without a permanent fix**. Verify the **Exchange Emergency Mitigation Service** applied M2 (`Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked`) or run **EOMT v26.12.07.1557+**; Exchange 2016/2019 are out of support and will never be patched — decommission or isolate; assume breach for exposed OWA servers without verified mitigation on/after Dec 6. Exchange Online is not affected.
 - https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day
-- https://theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419
-
-### 🚨 Carry-forward, deadline TODAY Dec 9: Mitel MiCollab CVE-2026-133311 and Danfoss AK-SM 800A CVE-2025-41450
-
-Both KEV-listed vulnerabilities reach their **federal remediation deadline today (Dec 9)** under BOD 26-04. Apply vendor updates/mitigations now if in scope.
 
 ### 🚨 Carry-forward, still open: Shibboleth SP / OpenSAML SAML forgery — CVE-2026-145755 (CVSS 9.1)
 
-No patch-status change since Dec 6 disclosure: **OpenSAML C++ < 3.3.2** signature-verification flaw enabling forged SAML assertions via the **default-enabled SAML 2 ECP endpoint**. **Update OpenSAML C++ ≥ 3.3.2** (restart shibd + web-server module; update the separate `libsaml` package on Linux), **Shibboleth SP ≥ 3.6.1 on Windows**; Debian 12 had no fixed package as of Dec 6 — mitigate by disabling the ECP endpoint. No public PoC or confirmed in-the-wild exploitation.
+Unchanged since Dec 6: **OpenSAML C++ < 3.3.2** signature-verification flaw enabling forged SAML assertions via the **default-enabled SAML 2 ECP endpoint**. **Update OpenSAML C++ ≥ 3.3.2** (restart shibd + web-server module; update the separate `libsaml` package on Linux), **Shibboleth SP ≥ 3.6.1 on Windows**; mitigate by disabling the ECP endpoint where no fixed package exists. No public PoC or confirmed in-the-wild exploitation.
 - https://blog.ostorlab.co/shibboleth-sp-saml-auth-bypass-cve-2026-145755.html
 - https://github.com/advisories/GHSA-W8PM-5F44-VC43
 
-### 🚨 Carry-forward, hard deadline Mar 15, 2027: Chrome P-256 CA distrust (~25% of trusted TLS certs)
+### 🚨 Carry-forward, renewal trap NOW LIVE: Chrome P-256 CA distrust — deadline Mar 15, 2027; 90-day certs issued after Dec 15 will break
 
-Unchanged: Chrome 164+ will stop trusting certificates chaining to **any ECDSA P-256 CA key** on March 15, 2027. **The renewal trap is live: any 90-day certificate issued from a P-256 CA on or after December 15, 2026 will be valid on the deadline date and then break.** Audit every chain (intermediates included); affected roots include Amazon Root CA 3, GlobalSign ECC Root CA – R4, e-Szigno Root CA 2017.
+Chrome 164+ will stop trusting certificates chaining to **any ECDSA P-256 CA key** on **March 15, 2027**. **The renewal trap is live: any 90-day certificate issued from a P-256 CA on or after December 15 — four days from now — will be valid on the deadline date and then break.** Audit every chain (intermediates included); affected roots include Amazon Root CA 3, GlobalSign ECC Root CA – R4, e-Szigno Root CA 2017.
 - https://blog.google/security/keeping-https-connections-safe-in-chrome
 
 ### ⚠️ Carry-forward: WP Rocket unauthenticated RCE — CVE-2026-125812 (CVSS 9.8)
@@ -149,53 +166,54 @@ Active exploitation continues (plugin on 5.5M+ sites). Versions **before 3.24.2*
 
 ### 🔮 Watch: AI-discovered crypto weaknesses + NSA PQC directive + Chrome deadline — the migration clock is now the remediation
 
-The **OpenAI/Anthropic joint statement**, the **NSA's December 2 PQC advisory**, the reported **NSA freeze on AI cryptanalysis research**, and **Chrome's dated P-256 CA distrust** mean every organization running RSA/ECC-dependent systems faces converging government- and browser-enforced migration timelines. **Action:** begin cryptographic inventory, prioritize H1 2027 migration for critical systems, track NIST PQC standards (unaffected by the disclosed weaknesses), and evaluate MTC adoption as Chrome ships post-quantum certificate support early next year.
+The **OpenAI/Anthropic joint statement**, the **NSA's December 2 PQC advisory**, the reported **NSA freeze on AI cryptanalysis research**, and **Chrome's dated P-256 CA distrust** mean every organization running RSA/ECC-dependent systems faces converging government- and browser-enforced migration timelines. **Action:** begin cryptographic inventory, prioritize H1 2027 migration for critical systems, track NIST PQC standards, and evaluate MTC adoption as Chrome ships post-quantum certificate support early next year. Anthropic separately reports **18,000+ internal security issues found and fixed via AI-driven vulnerability discovery** — the same capability driving remediation is compressing exploit timelines for everyone.
 
-**Also tracked (carried forward):** **TYPO3 CVE-2026-125160** due Dec 14; **Acronis Backup CVE-2026-87887** due Dec 17. **Veeam Service Provider Console** CVE-2026-58072/58073 (9.0/9.5) exploited per Canada's Cyber Centre — fix is 9.3.0.35057. **JetBrains TeamCity CVE-2026-136858** (9.1) exploited — update to 2026.1.7 / 2026.2.3 / 2026.3 or install the security patch plugin. **Rejetto HFS CVE-2026-61500** remains KEV-listed past its Dec 3 due date — upgrade or take it off the public internet. SAP's December Patch Day items (two CVSS 10.0s: Commerce Cloud yForms CVE-2026-120171, BTP Kyma API Gateway CVE-2026-120164) remain unremediated priority for SAP shops.
+**Also tracked (carried forward):** **TYPO3 CVE-2026-125160** due **Dec 14**; **Acronis Backup CVE-2026-87887** due **Dec 17**; **WhatsApp CVE-2026-23871** and **F5 AI Guardrails/Red Team CVE-2026-144435** due **Dec 23**. **Veeam Service Provider Console** CVE-2026-58072/58073 (9.0/9.5) exploited per Canada's Cyber Centre — fix is 9.3.0.35057. **Rejetto HFS CVE-2026-61500** remains KEV-listed past its due date — upgrade or take it off the public internet. SAP's December Patch Day items (two CVSS 10.0s: Commerce Cloud yForms CVE-2026-120171, BTP Kyma API Gateway CVE-2026-120164) remain unremediated priority for SAP shops.
 
 ---
 
 ## Sources
 
-- https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html
-- https://axios.com/2026/12/09/google-gemini-agent-openai-anthropic
-- https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates
-- https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace
-- https://aicoder.com/news/news-20261209-minimax-code-open-source-harness-technical-report-57-percent-fewer-tokens-than-claude-code
-- https://tpsreport.news/news/minimax-code-harness-engineering-report-eight-harnesses-230-tasks
-- https://news.sulat.com/2026/12/09/minimax-code
-- https://github.com/MiniMax-AI/minimax-code/blob/main/docs/MiniMax_Code_Technical_Report.pdf
-- https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36
-- https://siliconangle.com/2026/12/08/red-hat-expands-ai-platform-to-govern-autonomous-agents-and-distributed-inference
-- https://www.unite.ai/red-hat-ai-3-6-previews-agent-sandboxes-and-multicluster-routing
-- https://upstage.ai/blog/en/solar-mini-4-5-tech-blog
-- https://iadecider.com/ai-news/2026/12
-- https://aigazz.com/items/wf7gqpvn22yrmbb3tbtxtngk9
-- https://smartscope.blog/en/blog/nano-banana-3-rolling-out-gemini-december-8-2026/
-- https://llm-releases.com/
-- https://af.net/realtime/ai-model-releases-december-2026/
-- https://dshield.org/diary.html?storyid=30076
-- https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/
-- https://cybersixt.com/briefing/2026-12-09
-- https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog
-- https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog
-- https://www.cisecurity.org/advisory/a-vulnerability-in-microsoft-azure-api-management-could-allow-for-privilege-escalation_2026-144
-- https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/
+- https://ecommercenews.asia/story/aws-launches-ergo-model-greenlight-for-ai-agents
+- https://dailyai.report/archive/2026-12-10
+- https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-11-2026/
+- https://lgtm.news/daily/2026-12-11
+- https://roundup.bles-software.com/journal/2026-12-11/
+- https://aihot.news/daily/2026-12-10
+- https://vcdx133.com/2026/12/10/ai-daily-dec-10-2026/
+- https://thedefiant.io/frontier/ai/midjourney-v9-adds-live-image-previews-and-4k-upscaling
+- https://bfl.ai/blog/flux-3-1-video
+- https://atlasnote.ai/en/brief/2026-12-10-daily
+- https://aibriefs.news/ai-news-today
+- https://explainx.ai/catch-up-on-ai/2026-12-10
+- https://join.dev/news/ai/2026-12-10/
+- https://aiweekly.co/ai-news-today
+- https://cyberinsider.com/proton-lumo-code-private-ai-coding-agent/
+- https://blog.cloudflare.com/new-security-audit-skill/
+- https://labs.beazley.security/advisories/BSL-A1263
+- https://securityonline.info/cve-2026-105519-microsoft-iis-rce-exploited
+- https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/
+- https://windowsforum.com/news/windows-11-kb5143587-hotpatch-fixes-actively-exploited-iis-vulnerability-cve-2026-105519.456421/latest
+- https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching
+- https://security.utoronto.ca/advisories/critical-rce-in-microsoft-iis-and-asp-net-nemesiis
+- https://carthageelectronics.com/december-10-2026-cve-threat-brief
+- https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html
+- https://securityaffairs.com/205197/hacking/fortinet-fixes-critical-fortimanager-flaw-exploited-in-the-wild.html
+- https://fortiguard.fortinet.com/psirt/FG-IR-26-290
+- https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog
+- https://security.paloaltonetworks.com/CVE-2026-0342
+- https://dailyciso.com/kev/2026-12
 - https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day
-- https://theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419
 - https://blog.ostorlab.co/shibboleth-sp-saml-auth-bypass-cve-2026-145755.html
 - https://github.com/advisories/GHSA-W8PM-5F44-VC43
 - https://blog.google/security/keeping-https-connections-safe-in-chrome
 - https://api.github.com/repos/magnitudedev/magnitude
-- https://api.github.com/repos/BitterSecurity/Decepticon
-- https://api.github.com/repos/jackwener/OpenCLI
-- https://rising.dev/gh/magnitudedev/magnitude/
-- https://gitnova.dev/en/r/magnitudedev/magnitude
-- https://pmer.cn/en/ai/projects/
-- https://gitgenius.co/repos/jackwener/OpenCLI
+- https://api.github.com/repos/cloudflare/security-audit-skill
+- https://api.github.com/repos/QwenLM/Qwen-SVG
+- https://api.github.com/repos/apple-aiml-research/ml-simplefold
 
 ---
 
 ## Compilation Note
 
-Compiled Wednesday, December 9, 2026 (09:11–10:30 PST, America/Los_Angeles) by the ai-research cron job. Research pass covered Dec 8–9, 2026 via live web search across CNBC, Axios, The Decoder, Google Workspace/Cloud blogs, aicoder.com, tpsreport.news, Sulat, ayar.news, Red Hat press/blog, SiliconANGLE, Unite.AI, Upstage, iadecider, aigazz, SmartScope, llm-releases.com, AIFOD, SANS ISC/dshield, BleepingComputer, Krebs on Security, The Register, CyberSIXT, Dark Reading, CISA, MS-ISAC/CISecurity, and GitHub trending trackers (rising.dev, gitnova.dev, pmer.cn, gitgenius.co), plus the live GitHub API. All five advancement stories are new relative to the December 8 edition (which led on Amazon Ergo, Nano Banana 3's layer-editing launch, Claude Opus 5.5/QuickBooks, the NSA crypto-freeze governance fight, and Cohere Transcribe 2/Amazon FAR-1); today's Gemini-agent global rollout with "minis," the MiniMax harness-engineering report, and Red Hat AI 3.6 are the new leads. Security Watch adds two new items — NemesIIS CVE-2026-142748 (pre-auth IIS/ASP.NET zero-click RCE, exploits circulating within hours of the Dec 8 patch, SANS Infocon YELLOW) and the KEV-confirmed Azure API Management CVE-2026-139934 (CVSS 9.8, platform-side fix Nov 19, credential rotation mandatory) — framed against the record 1,541-flaw December Patch Tuesday, while carrying forward the unpatched Exchange OWA zero-day CVE-2026-145693 (federal deadline Dec 10), Shibboleth CVE-2026-145755, the Chrome P-256 CA distrust deadline, WP Rocket CVE-2026-125812, and the remaining KEV calendar. GitHub star counts for magnitude, minimax-code, Decepticon, and OpenCLI were re-verified against the live GitHub API on Dec 9. Figures and benchmark scores are as reported by the cited outlets and are not independently verified.
+Compiled Friday, December 11, 2026 (09:11–10:00 PST, America/Los_Angeles) by the ai-research cron job. Research pass covered Dec 10–11, 2026 via live web search across Ecommerce News Asia, dailyai.report, The Neuron, lgtm.news, Bles Software Daily AI Roundup, AIBriefs, vcdx133, The Defiant, Black Forest Labs, explainx.ai, join.dev, AI Weekly, CyberInsider, Cloudflare's blog, BleepingComputer, Beazley Labs, SecurityOnline, CISA, SecurityAffairs, Fortinet PSIRT, Palo Alto PSIRT, Daily CISO, Truvo Cyber, Krebs on Security, The Hacker News, UofT Security, and Carthage Electronics CVE briefs, plus the live GitHub API. All five advancement stories are new relative to the December 9 edition (which led on the Gemini agent global rollout with "minis," the MiniMax harness-engineering report, Red Hat AI 3.6, Solar Mini 4.5, and Nano Banana 3's Search rollout); today's leads — Amazon Ergo GA + AWS Greenlight, Gemini Transcribe 1/Live 1 with the third-party coding-agent pilot, Midjourney V9, FLUX 3.1 Video, and the Muse Ember 1.1/MFlashKV/Clipstral efficiency cohort — were not covered yesterday. Security Watch adds new items (the out-of-band IIS zero-day CVE-2026-105519 with its Dec 13 KEV deadline; NemesIIS CVE-2026-142748 escalated to mass compromise with 2,261 Huntress-counted hosts, a CISA stand-alone alert, and tomorrow's Dec 12 KEV deadline; Fortinet CVE-2026-147577/CVE-2026-149137; the PAN-OS CVE-2026-0342 + TeamCity CVE-2026-136858 KEV batch; and the Linux kernel TCP/IP local-root pair CVE-2026-143204/CVE-2026-143466 with a public Ubuntu 26.04 exploit), while carrying forward the Exchange OWA zero-day (federal deadline passed Dec 10), Shibboleth CVE-2026-145755, the Chrome P-256 CA distrust deadline (renewal trap live Dec 15), WP Rocket CVE-2026-125812, and the remaining KEV calendar. GitHub star counts for magnitude, security-audit-skill, firecrawl, OpenCLI, Decepticon, minimax-code, Qwen-SVG, and ml-simplefold were re-verified against the live GitHub API on Dec 11. Figures and benchmark scores are as reported by the cited outlets and are not independently verified.
